@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnAnything — Study Less, Score Higher | Science-Backed Ebooks for Indian Students</title>
+  <meta name="description" content="Science-backed ebooks for Indian students. Spaced repetition, active recall, memory palaces — techniques that actually work. 9 ebooks, 1 bundle, instant delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <meta property="og:title" content="LearnAnything — 9 Ebooks That Actually Teach You How to Learn" />
+  <meta property="og:description" content="Study less, remember more, score higher. Science-backed methods for CBSE, ICSE, JEE & NEET students." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://learnanything.in/og-image.jpg" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Product","name":"The Complete Learning Bundle","image":"https://learnanything.in/bundle-cover.jpg","description":"9 science-backed ebooks for Indian students.","brand":{"@type":"Brand","name":"LearnAnything"},"offers":{"@type":"Offer","url":"https://learnanything.in","price":"699","priceCurrency":"INR","availability":"https://schema.org/InStock","priceValidUntil":"2026-12-31"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"312"}}
+  </script>
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-dark: #6d28d9;
+      --primary-light: #a78bfa;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --bg: #faf9f6;
+      --bg-warm: #fff7ed;
+      --text: #1a1a2e;
+      --text-light: #555;
+      --text-muted: #888;
+      --glass: rgba(255,255,255,0.7);
+      --glass-border: rgba(255,255,255,0.3);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+      --shadow-glow: 0 0 40px rgba(124,58,237,0.15);
+      --radius: 16px;
+      --radius-lg: 24px;
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{max-width:1200px;margin:0 auto;padding:0 24px}
+    h1,h2,h3,h4{font-family:'Space Grotesk', sans-serif;line-height:1.1;font-weight:700;letter-spacing:-0.02em}
+
+    /* ── Scroll Progress ── */
+    .scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));z-index:1000;transition:width 0.1s;box-shadow:0 0 10px rgba(124,58,237,0.4)}
+
+    /* ── Custom Cursor ── */
+    .cursor{position:fixed;width:20px;height:20px;border:2px solid var(--primary);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.15s, width 0.3s, height 0.3s, background 0.3s;transform:translate(-50%,-50%);mix-blend-mode:difference}
+    .cursor.hover{width:50px;height:50px;background:rgba(124,58,237,0.1);border-color:var(--accent)}
+    .cursor-dot{position:fixed;width:6px;height:6px;background:var(--primary);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+    @media(pointer:coarse){.cursor,.cursor-dot{display:none}}
+
+    /* ── Background Canvas ── */
+    #particleCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.4}
+
+    /* ── Floating Shapes ── */
+    .floating-shape{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;animation:float 20s ease-in-out infinite}
+    .shape-1{width:400px;height:400px;background:rgba(124,58,237,0.08);top:-100px;right:-100px;animation-delay:0s}
+    .shape-2{width:300px;height:300px;background:rgba(245,158,11,0.08);bottom:10%;left:-100px;animation-delay:-5s}
+    .shape-3{width:350px;height:350px;background:rgba(124,58,237,0.06);top:40%;right:10%;animation-delay:-10s}
+    @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-30px) scale(1.1)}66%{transform:translate(-20px,20px) scale(0.9)}}
+
+    /* ── Reveal Animation Classes ── */
+    .reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s cubic-bezier(0.4,0,0.2,1),transform 0.8s cubic-bezier(0.4,0,0.2,1)}
+    .reveal.active{opacity:1;transform:translateY(0)}
+    .reveal-left{opacity:0;transform:translateX(-60px);transition:opacity 0.8s,transform 0.8s}
+    .reveal-left.active{opacity:1;transform:translateX(0)}
+    .reveal-right{opacity:0;transform:translateX(60px);transition:opacity 0.8s,transform 0.8s}
+    .reveal-right.active{opacity:1;transform:translateX(0)}
+    .reveal-scale{opacity:0;transform:scale(0.9);transition:opacity 0.6s,transform 0.6s}
+    .reveal-scale.active{opacity:1;transform:scale(1)}
+    .stagger-1{transition-delay:0.1s}
+    .stagger-2{transition-delay:0.2s}
+    .stagger-3{transition-delay:0.3s}
+    .stagger-4{transition-delay:0.4s}
+    .stagger-5{transition-delay:0.5s}
+
+    /* ── Badges ── */
+    .badge{display:inline-block;background:#e8f5e9;color:#2e7d32;font-size:.78rem;font-weight:700;padding:6px 18px;border-radius:20px;letter-spacing:.4px;backdrop-filter:blur(10px);border:1px solid rgba(46,125,50,0.1);transition:var(--transition)}
+    .badge-urgent{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;border:1px solid rgba(245,158,11,0.2);animation:pulse-glow 2s infinite}
+    .badge-popular{background:linear-gradient(135deg,#fee2e2,#fecaca);color:#991b1b;border:1px solid rgba(239,68,68,0.2)}
+    .badge-live{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;animation:pulse 2s infinite;box-shadow:0 0 20px rgba(239,68,68,0.3)}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.85;transform:scale(0.98)}}
+    @keyframes pulse-glow{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0.2)}50%{box-shadow:0 0 20px 5px rgba(245,158,11,0.1)}}
+
+    /* ── Sticky Bar ── */
+    .sticky-bar{position:fixed;top:0;left:0;right:0;background:linear-gradient(90deg,#7c3aed,#6d28d9);color:#fff;text-align:center;padding:12px 16px;font-size:.85rem;font-weight:600;z-index:200;animation:slideDown .6s cubic-bezier(0.4,0,0.2,1);backdrop-filter:blur(10px)}
+    .sticky-bar a{text-decoration:underline;color:#fde68a;position:relative}
+    .sticky-bar a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:#fde68a;transition:width 0.3s}
+    .sticky-bar a:hover::after{width:100%}
+    @keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+
+    /* ── Navigation ── */
+    nav{padding:20px 0;display:flex;justify-content:space-between;align-items:center;margin-top:44px;position:relative;z-index:10}
+    nav .logo{font-size:1.5rem;font-weight:800;display:flex;align-items:center;gap:8px;transition:var(--transition)}
+    nav .logo span{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    nav .logo:hover{transform:scale(1.02)}
+    nav .nav-links{display:flex;gap:32px;align-items:center}
+    nav .nav-links a{font-size:.9rem;font-weight:600;color:var(--text-light);position:relative;transition:color 0.3s;padding:4px 0}
+    nav .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width 0.3s cubic-bezier(0.4,0,0.2,1);border-radius:2px}
+    nav .nav-links a:hover{color:var(--primary)}
+    nav .nav-links a:hover::after{width:100%}
+    nav .nav-btn{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;padding:12px 28px;border-radius:12px;font-weight:700;font-size:.9rem;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden;box-shadow:0 4px 15px rgba(124,58,237,0.3)}
+    nav .nav-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left 0.5s}
+    nav .nav-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(124,58,237,0.4)}
+    nav .nav-btn:hover::before{left:100%}
+
+    /* ── Mobile Menu ── */
+    .mobile-menu-btn{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;z-index:50}
+    .mobile-menu-btn span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:0.3s}
+    .mobile-menu-btn.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+    .mobile-menu-btn.active span:nth-child(2){opacity:0}
+    .mobile-menu-btn.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+    .mobile-nav{position:fixed;top:0;right:-100%;width:280px;height:100vh;background:var(--glass);backdrop-filter:blur(20px);border-left:1px solid var(--glass-border);padding:100px 32px 32px;z-index:40;transition:right 0.4s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;gap:24px}
+    .mobile-nav.open{right:0}
+    .mobile-nav a{font-size:1.1rem;font-weight:700;color:var(--text);padding:12px 0;border-bottom:1px solid rgba(0,0,0,0.05);transition:color 0.3s}
+    .mobile-nav a:hover{color:var(--primary)}
+    .mobile-nav .nav-btn{width:100%;margin-top:16px;text-align:center}
+    .nav-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);backdrop-filter:blur(4px);z-index:35;opacity:0;pointer-events:none;transition:opacity 0.3s}
+    .nav-overlay.open{opacity:1;pointer-events:all}
+
+    /* ── Hero ── */
+    .hero{padding:60px 0 50px;text-align:center;position:relative;z-index:1}
+    .hero .badge{margin-bottom:20px;display:inline-block;animation:fadeInUp 0.8s ease}
+    .hero h1{font-size:clamp(2.6rem,6vw,4.8rem);max-width:860px;margin:0 auto 20px;font-weight:800;letter-spacing:-0.03em}
+    .hero h1 .highlight{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative}
+    .hero h1 .highlight::after{content:'';position:absolute;bottom:-4px;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:2px;opacity:0.3}
+    .hero p{font-size:1.2rem;color:var(--text-light);max-width:640px;margin:0 auto 32px;line-height:1.7}
+    .hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+
+    /* ── Magnetic Buttons ── */
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;border-radius:14px;font-weight:700;font-size:1.05rem;border:none;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden;letter-spacing:-0.01em}
+    .btn::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,0.2);border-radius:50%;transform:translate(-50%,-50%);transition:width 0.6s,height 0.6s}
+    .btn:hover::before{width:300px;height:300px}
+    .btn:active{transform:scale(0.97)}
+    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 4px20px rgba(124,58,237,0.3),0 0 0 0 rgba(124,58,237,0.4)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(124,58,237,0.35),0 0 0 4px rgba(124,58,237,0.1)}
+    .btn-outline{background:var(--glass);color:var(--text);border:2px solid rgba(124,58,237,0.15);backdrop-filter:blur(10px)}
+    .btn-outline:hover{border-color:var(--primary);color:var(--primary);background:rgba(124,58,237,0.05);transform:translateY(-3px)}
+    .btn-gold{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;box-shadow:0 4px 20px rgba(245,158,11,0.3)}
+    .btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(245,158,11,0.35),0 0 0 4px rgba(245,158,11,0.1)}
+    .btn-red{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;box-shadow:0 4px 20px rgba(239,68,68,0.3)}
+    .btn-red:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(239,68,68,0.35)}
+    .btn-preview{background:var(--glass);color:var(--primary);border:2px solid var(--primary);font-size:.9rem;padding:10px 22px;backdrop-filter:blur(10px)}
+    .btn-preview:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+
+    /* ── Hero Trust ── */
+    .hero-trust{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;margin-top:24px;font-size:.9rem;color:var(--text-muted);animation:fadeInUp 1s ease 0.3s both}
+    .hero-trust span{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--glass);border-radius:20px;border:1px solid var(--glass-border);backdrop-filter:blur(10px);transition:var(--transition)}
+    .hero-trust span:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:rgba(124,58,237,0.2)}
+
+    /* ── Stats ── */
+    .hero-stats{display:flex;justify-content:center;gap:64px;margin-top:48px;flex-wrap:wrap}
+    .stat{text-align:center;position:relative;padding:20px}
+    .stat::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,58,237,0.05),rgba(245,158,11,0.05));border-radius:var(--radius);transform:scale(0.8);opacity:0;transition:var(--transition)}
+    .stat:hover::before{transform:scale(1);opacity:1}
+    .stat-num{font-size:2.6rem;font-weight:900;color:var(--primary);font-family:'Space Grotesk',sans-serif;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:1}
+    .stat-label{font-size:.85rem;color:var(--text-muted);margin-top:6px;font-weight:600;position:relative;z-index:1}
+
+    /* ── Creator Section ── */
+    .creator-section{background:linear-gradient(135deg,rgba(124,58,237,0.03),rgba(245,158,11,0.03));border-radius:var(--radius-lg);padding:56px 48px;margin-top:40px;border:1px solid rgba(124,58,237,0.08);position:relative;overflow:hidden}
+    .creator-section::before{content:'';position:absolute;top:-50%;right:-20%;width:300px;height:300px;background:radial-gradient(circle,rgba(124,58,237,0.06) 0%,transparent 70%);pointer-events:none}
+    .creator-wrap{display:flex;gap:48px;align-items:center;flex-wrap:wrap;max-width:900px;margin:0 auto;position:relative;z-index:1}
+    .creator-photo{flex:0 0 160px;text-align:center}
+    .creator-photo .avatar{width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:4rem;margin:0 auto 16px;box-shadow:0 8px 30px rgba(124,58,237,0.25),0 0 0 8px rgba(124,58,237,0.05);transition:var(--transition);position:relative;overflow:hidden}
+    .creator-photo .avatar::after{content:'';position:absolute;inset:-2px;background:linear-gradient(135deg,var(--primary),var(--accent),var(--primary));border-radius:50%;z-index:-1;animation:spin 4s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .creator-photo .avatar:hover{transform:scale(1.05) rotate(3deg);box-shadow:0 12px 40px rgba(124,58,237,0.3)}
+    .creator-photo .name{font-weight:800;font-size:1.15rem}
+    .creator-photo .title{font-size:.85rem;color:var(--text-muted);margin-top:4px}
+    .creator-text{flex:1;min-width:280px;text-align:left}
+    .creator-text p{color:var(--text-light);margin-bottom:16px;font-size:1rem;line-height:1.8}
+    .creator-text .promise{background:linear-gradient(135deg,#e8f5e9,#dcfce7);color:#166534;padding:14px 20px;border-radius:12px;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:10px;margin-top:12px;border:1px solid rgba(22,163,74,0.1);transition:var(--transition)}
+    .creator-text .promise:hover{transform:translateX(5px);box-shadow:0 4px 15px rgba(34,197,94,0.15)}
+
+    /* ── Tripwire Section ── */
+    .tripwire-section{background:linear-gradient(135deg,#fff1f2,#fef3c7);border:2px dashed var(--accent);border-radius:var(--radius-lg);padding:48px;margin-top:48px;text-align:center;position:relative;overflow:hidden}
+    .tripwire-section::before{content:'';position:absolute;top:-30%;right:-20%;width:400px;height:400px;background:radial-gradient(circle,rgba(245,158,11,.1) 0%,transparent 70%);pointer-events:none;animation:pulse 4s ease-in-out infinite}
+    .tripwire-section .section-label{color:var(--accent-dark);font-weight:800}
+    .tripwire-section h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:12px;position:relative;z-index:1}
+    .tripwire-section .tripwire-sub{color:var(--text-light);max-width:580px;margin:0 auto 28px;font-size:1.05rem;position:relative;z-index:1}
+
+    /* ── Countdown ── */
+    .countdown-wrap{background:var(--glass);border-radius:var(--radius);padding:20px 32px;display:inline-flex;align-items:center;gap:24px;margin-bottom:28px;box-shadow:var(--shadow),0 0 0 1px rgba(0,0,0,0.05);backdrop-filter:blur(20px);border:1px solid var(--glass-border);position:relative;z-index:1;flex-wrap:wrap;justify-content:center}
+    .countdown-wrap .countdown-label{font-size:.9rem;font-weight:800;color:var(--danger);text-transform:uppercase;letter-spacing:1.5px;display:flex;align-items:center;gap:8px}
+    .countdown-wrap .countdown-label::before{content:'';display:inline-block;width:8px;height:8px;background:var(--danger);border-radius:50%;animation:blink 1s infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+    .countdown{display:flex;gap:12px}
+    .countdown .time-box{background:linear-gradient(135deg,#1a1a2e,#2d2d44);color:#fff;padding:12px 16px;border-radius:12px;text-align:center;min-width:64px;position:relative;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.2)}
+    .countdown .time-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent)}
+    .countdown .time-box .num{font-size:1.8rem;font-weight:900;line-height:1;display:block;font-family:'Space Grotesk',sans-serif}
+    .countdown .time-box .label{font-size:.7rem;text-transform:uppercase;opacity:.6;margin-top:4px;letter-spacing:1px}
+    .countdown .sep{font-size:1.6rem;font-weight:800;color:var(--danger);align-self:center;animation:pulse 1s infinite}
+
+    /* ── Tripwire Card ── */
+    .tripwire-card{background:var(--glass);border-radius:var(--radius-lg);padding:40px;max-width:560px;margin:0 auto;box-shadow:var(--shadow-lg),0 0 0 1px rgba(0,0,0,0.03);text-align:left;position:relative;backdrop-filter:blur(20px);border:1px solid var(--glass-border);transition:var(--transition)}
+    .tripwire-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.1),var(--shadow-glow)}
+    .tripwire-card .tripwire-header{display:flex;align-items:center;gap:20px;margin-bottom:20px}
+    .tripwire-card .tripwire-icon{width:72px;height:72px;border-radius:var(--radius);background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;font-size:2.2rem;flex-shrink:0;box-shadow:0 8px 25px rgba(245,158,11,0.3);transition:var(--transition-bounce)}
+    .tripwire-card:hover .tripwire-icon{transform:scale(1.1) rotate(-5deg)}
+    .tripwire-card .tripwire-title h3{font-size:1.3rem;margin-bottom:4px}
+    .tripwire-card .tripwire-title .tripwire-tag{font-size:.8rem;color:var(--accent-dark);font-weight:700;background:rgba(245,158,11,0.1);padding:4px 12px;border-radius:8px;display:inline-block}
+    .tripwire-card ul{list-style:none;margin-bottom:24px}
+    .tripwire-card ul li{padding:8px 0;font-size:.95rem;color:var(--text-light);display:flex;align-items:flex-start;gap:10px;transition:var(--transition)}
+    .tripwire-card ul li:hover{padding-left:8px;color:var(--text)}
+    .tripwire-card ul li::before{content:'\2713';color:var(--success);font-weight:800;flex-shrink:0;font-size:1.1rem}
+
+    .planner-preview{margin:24px 0}
+    .planner-preview-label{font-size:.85rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;text-align:center}
+    .planner-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+    .planner-thumb{aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;border:2px solid rgba(0,0,0,0.06);cursor:pointer;transition:var(--transition);position:relative;background:#f8f8f8}
+    .planner-thumb:hover{border-color:var(--accent);transform:translateY(-4px) scale(1.02);box-shadow:0 12px 30px rgba(0,0,0,0.12)}
+    .planner-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+    .planner-thumb:hover img{transform:scale(1.1)}
+    .planner-thumb .thumb-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent);display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;color:#fff;font-size:.8rem;font-weight:700;opacity:0;transition:opacity 0.3s}
+    .planner-thumb:hover .thumb-overlay{opacity:1}
+    .planner-preview-note{text-align:center;font-size:.85rem;color:var(--text-muted)}
+
+    .tripwire-card .tripwire-price-row{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed rgba(0,0,0,0.1);padding-top:20px;flex-wrap:wrap;gap:16px}
+    .tripwire-card .tripwire-price{font-size:2.2rem;font-weight:900;color:var(--danger);font-family:'Space Grotesk',sans-serif}
+    .tripwire-card .tripwire-price del{font-size:1.1rem;color:var(--text-muted);font-weight:400;margin-left:8px}
+    .tripwire-card .tripwire-price .original{font-size:.9rem;color:var(--text-muted);display:block;font-weight:400;margin-top:4px}
+    .tripwire-social{margin-top:24px;font-size:.9rem;color:var(--text-muted);position:relative;z-index:1}
+    .tripwire-social strong{color:var(--text);font-size:1.05rem}
+
+    /* ── Sections ── */
+    section{padding:80px 0;position:relative;z-index:1}
+    .section-label{font-size:.9rem;font-weight:800;text-transform:uppercase;letter-spacing:2.5px;color:var(--primary);margin-bottom:12px;display:inline-flex;align-items:center;gap:8px}
+    .section-label::before{content:'';display:inline-block;width:24px;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:2px}
+    .section-title{font-size:clamp(2rem,3.5vw,2.8rem);margin-bottom:16px;line-height:1.15}
+    .section-sub{color:var(--text-light);max-width:620px;font-size:1.1rem;line-height:1.7}
+    .section-center{text-align:center}
+    .section-center .section-sub{margin:0 auto 56px}
+
+    /* ── Methods Grid ── */
+    .methods-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:48px}
+    .method-card{background:var(--glass);border-radius:var(--radius);padding:32px 24px;text-align:center;box-shadow:var(--shadow-sm);border:1px solid rgba(0,0,0,0.04);transition:var(--transition);position:relative;overflow:hidden;backdrop-filter:blur(10px)}
+    .method-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transition:transform 0.4s;border-radius:var(--radius) var(--radius) 0 0}
+    .method-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg),var(--shadow-glow);border-color:rgba(124,58,237,0.1)}
+    .method-card:hover::before{transform:scaleX(1)}
+    .method-card .icon{font-size:2.4rem;margin-bottom:12px;display:block;transition:var(--transition-bounce)}
+    .method-card:hover .icon{transform:scale(1.2) rotate(5deg)}
+    .method-card h4{font-size:1.1rem;margin-bottom:8px}
+    .method-card .outcome{font-size:.85rem;color:#166534;font-weight:700;background:#dcfce7;padding:4px 14px;border-radius:20px;display:inline-block;margin-top:10px}
+    .method-card p{font-size:.9rem;color:var(--text-muted);margin-top:8px}
+
+    /* ── Books Grid ── */
+    .books-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;margin-top:48px}
+    .book-card{background:#fff;border-radius:var(--radius-lg);padding:36px;box-shadow:var(--shadow-sm);transition:var(--transition);border:1px solid rgba(0,0,0,0.04);display:flex;flex-direction:column;position:relative;transform-style:preserve-3d;perspective:1000px}
+    .book-card:hover{transform:translateY(-8px) rotateX(2deg);box-shadow:0 24px 50px rgba(0,0,0,0.1),0 0 0 1px rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.1)}
+    .book-card .best-tag{position:absolute;top:-1px;right:24px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;font-size:.75rem;font-weight:800;padding:6px 16px;border-radius:0 0 10px 10px;text-transform:uppercase;letter-spacing:1px;box-shadow:0 4px 15px rgba(245,158,11,0.3);animation:float-tag 3s ease-in-out infinite}
+    @keyframes float-tag{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    .book-card .emoji-icon{font-size:3rem;margin-bottom:16px;display:block;transition:var(--transition-bounce)}
+    .book-card:hover .emoji-icon{transform:scale(1.15) rotate(-3deg)}
+    .book-card h3{font-size:1.2rem;margin-bottom:10px}
+    .book-card .desc{color:var(--text-light);font-size:.95rem;flex:1;margin-bottom:20px;line-height:1.7}
+    .book-card .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+    .book-card .tags span{background:#f3f0ff;color:var(--primary-dark);font-size:.8rem;padding:5px 12px;border-radius:8px;font-weight:600;transition:var(--transition)}
+    .book-card:hover .tags span{background:var(--primary);color:#fff}
+    .book-card .price-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(0,0,0,0.06);padding-top:20px;margin-top:auto}
+    .book-card .price{font-size:1.4rem;font-weight:800;color:var(--primary);font-family:'Space Grotesk',sans-serif}
+    .book-card .price del{font-size:1rem;font-weight:400;color:var(--text-muted);margin-left:8px}
+    .book-card .trust-line{font-size:.8rem;color:var(--success);margin-top:8px;font-weight:600}
+    .book-card .format-tag{font-size:.75rem;color:var(--primary);background:#f3f0ff;padding:4px 10px;border-radius:6px;display:inline-block;margin-top:8px;font-weight:700}
+    .buy-btn{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;padding:12px 28px;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden}
+    .buy-btn::after{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,0.2);border-radius:50%;transform:translate(-50%,-50%);transition:width 0.5s,height 0.5s}
+    .buy-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,58,237,0.3)}
+    .buy-btn:hover::after{width:200px;height:200px}
+    .buy-btn:active{transform:scale(0.95)}
+    .preview-link{font-size:.85rem;color:var(--primary);font-weight:700;cursor:pointer;margin-top:12px;display:inline-flex;align-items:center;gap:6px;transition:var(--transition);position:relative}
+    .preview-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--primary);transition:width 0.3s}
+    .preview-link:hover::after{width:100%}
+    .preview-link:hover{gap:10px}
+
+    /* ── Bundle Card ── */
+    .bundle-card{background:linear-gradient(135deg,rgba(124,58,237,0.03),rgba(245,158,11,0.03));border:2px solid rgba(124,58,237,0.12);border-radius:var(--radius-lg);padding:60px 48px;text-align:center;margin-top:56px;position:relative;overflow:hidden;backdrop-filter:blur(10px)}
+    .bundle-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(124,58,237,.04) 0%,transparent 60%);pointer-events:none;animation:rotate 30s linear infinite}
+    @keyframes rotate{to{transform:rotate(360deg)}}
+    .bundle-card::after{content:'';position:absolute;inset:0;border-radius:var(--radius-lg);padding:2px;background:linear-gradient(135deg,var(--primary),var(--accent),var(--primary));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0.3;pointer-events:none}
+    .bundle-card h3{font-size:2.2rem;position:relative;z-index:1;margin-bottom:8px}
+    .bundle-card .bundle-price{font-size:3.5rem;font-weight:900;color:var(--primary);margin:16px 0 12px;position:relative;z-index:1;font-family:'Space Grotesk',sans-serif;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .bundle-card .bundle-price span{font-size:1.1rem;font-weight:400;color:var(--text-muted);-webkit-text-fill-color:var(--text-muted)}
+    .bundle-card .bundle-save{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;display:inline-block;padding:8px 24px;border-radius:20px;font-weight:800;font-size:1rem;margin-bottom:20px;position:relative;z-index:1;border:1px solid rgba(245,158,11,0.2);box-shadow:0 4px 15px rgba(245,158,11,0.15)}
+    .bundle-card .per-unit{font-size:1.1rem;color:var(--text-light);margin-bottom:12px;position:relative;z-index:1}
+    .bundle-card .btn{margin-top:24px;position:relative;z-index:1;font-size:1.15rem;padding:18px 48px}
+    .bundle-trust{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-top:24px;font-size:.9rem;color:var(--text-light);position:relative;z-index:1}
+    .bundle-trust span{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--glass);border-radius:20px;border:1px solid var(--glass-border);backdrop-filter:blur(10px);transition:var(--transition)}
+    .bundle-trust span:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+
+    /* ── Testimonials ── */
+    .testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;margin-top:48px}
+    .testimonial{background:#fff;border-radius:var(--radius);padding:32px;border:1px solid rgba(0,0,0,0.04);transition:var(--transition);position:relative;overflow:hidden}
+    .testimonial::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(to bottom,var(--primary),var(--accent));transform:scaleY(0);transition:transform 0.4s;transform-origin:top}
+    .testimonial:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+    .testimonial:hover::before{transform:scaleY(1)}
+    .testimonial .stars{color:var(--accent);margin-bottom:12px;font-size:1.2rem;letter-spacing:2px}
+    .testimonial blockquote{font-style:italic;color:var(--text-light);font-size:1rem;margin-bottom:20px;line-height:1.7;position:relative;padding-left:20px}
+    .testimonial blockquote::before{content:'"';position:absolute;left:0;top:-8px;font-size:2.5rem;color:var(--primary);opacity:0.2;font-family:serif;line-height:1}
+    .testimonial .author-wrap{display:flex;align-items:center;gap:14px}
+    .testimonial .author-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(124,58,237,0.2);transition:var(--transition)}
+    .testimonial:hover .author-avatar{transform:scale(1.1) rotate(5deg)}
+    .testimonial .author{font-weight:800;font-size:.95rem}
+    .testimonial .author span{font-weight:400;color:var(--text-muted);display:block;font-size:.85rem;margin-top:2px}
+    .testimonial .result-tag{display:inline-block;background:#dcfce7;color:#166534;font-size:.8rem;font-weight:800;padding:5px 12px;border-radius:8px;margin-top:10px;border:1px solid rgba(22,163,74,0.1)}
+
+    /* ── FAQ ── */
+    .faq-list{max-width:760px;margin:40px auto 0}
+    .faq-item{border-bottom:1px solid rgba(0,0,0,0.06);padding:0;transition:var(--transition)}
+    .faq-item:hover{border-color:rgba(124,58,237,0.1)}
+    .faq-q{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:700;font-size:1.05rem;padding:24px 0;transition:color 0.3s;gap:16px}
+    .faq-q:hover{color:var(--primary)}
+    .faq-q .arrow{font-size:1.2rem;transition:transform 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);color:var(--primary);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(124,58,237,0.05);flex-shrink:0}
+    .faq-q.open .arrow{transform:rotate(180deg);background:var(--primary);color:#fff}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1),padding 0.5s;color:var(--text-light);font-size:.95rem;line-height:1.8}
+    .faq-a.open{max-height:400px;padding-bottom:24px}
+
+    /* ── Email CTA ── */
+    .email-cta{background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:var(--radius-lg);padding:64px 48px;text-align:center;color:#fff;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(124,58,237,0.25)}
+    .email-cta::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.08) 0%,transparent 60%);pointer-events:none;animation:rotate 25s linear infinite reverse}
+    .email-cta h2{font-size:clamp(1.8rem,3.5vw,2.4rem);margin-bottom:12px;position:relative;z-index:1}
+    .email-cta p{opacity:.9;margin-bottom:28px;position:relative;z-index:1;font-size:1.05rem}
+    .email-form{display:flex;gap:12px;max-width:480px;margin:0 auto;position:relative;z-index:1}
+    .email-form input{flex:1;padding:16px 22px;border-radius:var(--radius);border:none;font-size:1rem;font-family:inherit;box-shadow:0 4px 20px rgba(0,0,0,0.1);transition:var(--transition)}
+    .email-form input:focus{outline:none;box-shadow:0 0 0 3px rgba(245,158,11,0.3),0 4px 20px rgba(0,0,0,0.1)}
+    .email-form button{background:var(--accent);color:#fff;border:none;padding:16px 28px;border-radius:var(--radius);font-weight:800;font-size:1rem;cursor:pointer;transition:var(--transition);white-space:nowrap;box-shadow:0 4px 15px rgba(245,158,11,0.3);position:relative;overflow:hidden}
+    .email-form button::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left 0.5s}
+    .email-form button:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 8px 25px rgba(245,158,11,0.4)}
+    .email-form button:hover::before{left:100%}
+
+    /* ── Footer ── */
+    footer{text-align:center;padding:48px 0;color:var(--text-muted);font-size:.9rem;border-top:1px solid rgba(0,0,0,0.06);position:relative;z-index:1}
+    footer a{color:var(--primary);font-weight:600;position:relative}
+    footer a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--primary);transition:width 0.3s}
+    footer a:hover::after{width:100%}
+
+    /* ── Sticky Bottom ── */
+    .sticky-bottom{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--glass);padding:14px 20px;box-shadow:0 -4px 30px rgba(0,0,0,0.1);z-index:150;justify-content:space-between;align-items:center;gap:16px;backdrop-filter:blur(20px);border-top:1px solid var(--glass-border)}
+    .sticky-bottom .price-info{font-size:1rem}
+    .sticky-bottom .price-info strong{color:var(--primary);font-size:1.2rem;font-family:'Space Grotesk',sans-serif}
+    .sticky-bottom .btn{padding:12px 24px;font-size:.95rem}
+
+    /* ── Modals ── */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;z-index:300;padding:20px;backdrop-filter:blur(8px);opacity:0;transition:opacity 0.3s}
+    .modal-overlay.show{display:flex;opacity:1}
+    .modal{background:#fff;border-radius:var(--radius-lg);padding:40px 32px;max-width:480px;width:100%;text-align:center;animation:modalPop 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);max-height:92vh;overflow-y:auto;box-shadow:0 25px 80px rgba(0,0,0,0.2);border:1px solid rgba(0,0,0,0.06);position:relative}
+    @keyframes modalPop{from{opacity:0;transform:scale(0.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    .modal h3{font-size:1.5rem;margin-bottom:8px;font-family:'Space Grotesk',sans-serif}
+    .modal p{color:var(--text-light);margin-bottom:20px;font-size:1rem}
+    .modal .modal-price{font-size:2.6rem;font-weight:900;color:var(--primary);margin-bottom:16px;font-family:'Space Grotesk',sans-serif;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .modal .close-modal{margin-top:16px;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:.9rem;font-weight:600;transition:color 0.3s;padding:8px 16px;border-radius:8px}
+    .modal .close-modal:hover{color:var(--text);background:rgba(0,0,0,0.03)}
+    .upi-buttons{display:flex;flex-direction:column;gap:12px;margin:20px 0}
+    .upi-btn{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;border-radius:var(--radius);font-weight:800;font-size:1.05rem;cursor:pointer;border:2px solid transparent;transition:var(--transition);text-decoration:none;position:relative;overflow:hidden}
+    .upi-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);transition:left 0.5s}
+    .upi-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.1)}
+    .upi-btn:hover::before{left:100%}
+    .upi-gpay{background:#fff;color:#1a73e8;border-color:#e8eaed}
+    .upi-gpay:hover{background:#f8f9fa;border-color:#1a73e8}
+    .upi-phonepe{background:#5f259f;color:#fff}
+    .upi-phonepe:hover{background:#4a1d7a}
+    .upi-paytm{background:#00baf2;color:#fff}
+    .upi-paytm:hover{background:#009fd1}
+    .upi-generic{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff}
+    .upi-generic:hover{box-shadow:0 8px 25px rgba(124,58,237,0.3)}
+    .qr-area{margin:16px auto;width:220px;height:220px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff;padding:12px;transition:var(--transition)}
+    .qr-area:hover{transform:scale(1.05);box-shadow:0 12px 30px rgba(0,0,0,0.12)}
+    .qr-area img{width:100%;height:100%;object-fit:contain}
+    .qr-label{font-size:.85rem;color:var(--text-muted);margin-bottom:10px;font-weight:600}
+    .upi-display{background:#f3f0ff;border-radius:var(--radius);padding:12px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px dashed rgba(124,58,237,0.2)}
+    .upi-display span{font-weight:800;color:var(--primary-dark);font-size:1.1rem;font-family:'Space Grotesk',sans-serif}
+    .upi-display button{background:none;border:none;color:var(--primary);font-size:.85rem;cursor:pointer;font-weight:700;padding:6px 12px;border-radius:6px;transition:var(--transition)}
+    .upi-display button:hover{background:rgba(124,58,237,0.08)}
+    .contact-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+    .contact-badges a,.contact-badges span{background:rgba(0,0,0,0.04);border-radius:10px;padding:10px 18px;font-size:.9rem;text-decoration:none;color:var(--text);font-weight:600;transition:var(--transition);border:1px solid transparent}
+    .contact-badges a:hover{background:var(--primary);color:#fff;border-color:var(--primary);transform:translateY(-2px)}
+    .paid-btn{background:linear-gradient(135deg,var(--success),#16a34a);color:#fff;border:none;padding:16px 32px;border-radius:var(--radius);font-weight:800;font-size:1.05rem;cursor:pointer;width:100%;margin-top:12px;transition:var(--transition);position:relative;overflow:hidden;box-shadow:0 4px 15px rgba(34,197,94,0.3)}
+    .paid-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left 0.5s}
+    .paid-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(34,197,94,0.4)}
+    .paid-btn:hover::before{left:100%}
+    .upsell-banner{background:linear-gradient(135deg,#faf5ff,#fff7ed);border:1px solid rgba(124,58,237,0.15);border-radius:var(--radius);padding:16px;margin-top:16px;font-size:.95rem;color:var(--text-light);transition:var(--transition)}
+    .upsell-banner:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .upsell-banner strong{color:var(--primary)}
+    .upsell-banner a{color:var(--primary);font-weight:800;text-decoration:underline;cursor:pointer;position:relative}
+    .upsell-banner a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--primary);transition:width 0.3s}
+    .upsell-banner a:hover::after{width:100%}
+
+    .preview-modal{max-width:720px!important;text-align:left!important}
+    .preview-modal .preview-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid rgba(0,0,0,0.06)}
+    .preview-modal .preview-header h3{margin:0;font-size:1.3rem}
+    .preview-modal .preview-content{max-height:60vh;overflow-y:auto;padding-right:12px;font-size:1rem;line-height:1.8;color:var(--text-light)}
+    .preview-modal .preview-content h4{font-size:1.15rem;margin:24px 0 12px;color:var(--primary);font-family:'Space Grotesk',sans-serif}
+    .preview-modal .preview-content p{margin-bottom:14px}
+    .preview-modal .preview-content .highlight-box{background:linear-gradient(135deg,#f3f0ff,#faf5ff);border-left:4px solid var(--primary);padding:16px 20px;border-radius:0 var(--radius) var(--radius) 0;margin:20px 0;font-style:italic;transition:var(--transition)}
+    .preview-modal .preview-content .highlight-box:hover{transform:translateX(4px);box-shadow:var(--shadow-sm)}
+    .preview-modal .preview-cta{margin-top:24px;padding-top:20px;border-top:1px solid rgba(0,0,0,0.06);text-align:center}
+    .preview-modal .preview-cta p{font-size:.95rem;color:var(--text-muted);margin-bottom:16px}
+    .preview-modal .preview-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);font-size:3.5rem;font-weight:900;color:rgba(124,58,237,.04);pointer-events:none;white-space:nowrap;z-index:0}
+
+    .lightbox-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:400;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity 0.3s;backdrop-filter:blur(10px)}
+    .lightbox-overlay.show{display:flex;opacity:1}
+    .lightbox-overlay img{max-width:90%;max-height:85vh;border-radius:var(--radius);box-shadow:0 25px 80px rgba(0,0,0,0.5);transform:scale(0.9);transition:transform 0.4s cubic-bezier(0.68,-0.55,0.265,1.55)}
+    .lightbox-overlay.show img{transform:scale(1)}
+    .lightbox-close{position:absolute;top:24px;right:24px;background:var(--glass);border:none;width:48px;height:48px;border-radius:50%;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);border:1px solid var(--glass-border);transition:var(--transition);color:#fff}
+    .lightbox-close:hover{background:rgba(255,255,255,0.2);transform:rotate(90deg) scale(1.1)}
+
+    /* ── Toast ── */
+    .toast-container{position:fixed;bottom:100px;right:24px;z-index:500;display:flex;flex-direction:column;gap:12px;pointer-events:none}
+    .toast{background:#fff;padding:16px 24px;border-radius:var(--radius);box-shadow:0 10px 40px rgba(0,0,0,0.15);border-left:4px solid var(--primary);display:flex;align-items:center;gap:12px;font-weight:600;font-size:.95rem;transform:translateX(120%);transition:transform 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);pointer-events:all;max-width:320px}
+    .toast.show{transform:translateX(0)}
+    .toast.success{border-left-color:var(--success);color:#166534;background:#f0fdf4}
+    .toast.error{border-left-color:var(--danger);color:#991b1b;background:#fef2f2}
+
+    /* ── Confetti Canvas ── */
+    #confettiCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:450}
+
+    /* ── Animations ── */
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes slideInLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes slideInRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar{width:8px}
+    ::-webkit-scrollbar-track{background:var(--bg)}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--accent));border-radius:4px}
+    ::-webkit-scrollbar-thumb:hover{background:var(--primary-dark)}
+
+    /* ── Responsive ── */
+    @media(max-width:768px){
+      .mobile-menu-btn{display:flex}
+      nav .nav-links{display:none}
+      nav{padding:14px 0;margin-top:40px}
+      .hero{padding:40px 0 32px}
+      .hero-stats{gap:32px}
+      .bundle-card{padding:40px 24px}
+      .email-form{flex-direction:column}
+      .creator-wrap{text-align:center;flex-direction:column}
+      .creator-text{text-align:center}
+      .modal{padding:32px 24px}
+      .sticky-bottom{display:flex}
+      body{padding-bottom:80px}
+      .tripwire-card{padding:28px}
+      .tripwire-card .tripwire-header{flex-direction:column;text-align:center}
+      .planner-gallery{grid-template-columns:repeat(2,1fr)}
+      .countdown-wrap{flex-direction:column;gap:12px;padding:16px}
+      .preview-modal{max-width:95vw!important;padding:24px!important}
+      .cursor,.cursor-dot{display:none!important}
+      .floating-shape{display:none}
+    }
+    @media(min-width:769px){.mobile-only{display:none!important}}
+
+    /* ── Typing Cursor ── */
+    .typing-cursor{display:inline-block;width:3px;height:1em;background:var(--primary);margin-left:4px;animation:blink-cursor 1s infinite;vertical-align:middle}
+    @keyframes blink-cursor{0%,100%{opacity:1}50%{opacity:0}}
+  </style>
+</head>
+<body>
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Floating Shapes -->
+  <div class="floating-shape shape-1"></div>
+  <div class="floating-shape shape-2"></div>
+  <div class="floating-shape shape-3"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div class="sticky-bar" id="stickyBar">
+    🎯 <strong>Bundle ends soon</strong> — All 9 ebooks for ₹699 (Save ₹1,692) · <a href="#bundle" onclick="smoothScroll(event, 'bundle')">Grab it now →</a>
+  </div>
+
+  <div class="container">
+    <nav id="mainNav">
+      <div class="logo">📚 <span>Learn</span>Anything</div>
+      <div class="nav-links">
+        <a href="#methods" onclick="smoothScroll(event, 'methods')">Methods</a>
+        <a href="#books" onclick="smoothScroll(event, 'books')">Ebooks</a>
+        <a href="#bundle" onclick="smoothScroll(event, 'bundle')">Bundle</a>
+        <a href="#faq" onclick="smoothScroll(event, 'faq')">FAQ</a>
+        <button class="nav-btn" onclick="smoothScroll(null, 'bundle')">Get Bundle →</button>
+      </div>
+      <div class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div class="nav-overlay" id="navOverlay" onclick="toggleMobileMenu()"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#methods" onclick="toggleMobileMenu();smoothScroll(event,'methods')">Methods</a>
+    <a href="#books" onclick="toggleMobileMenu();smoothScroll(event,'books')">Ebooks</a>
+    <a href="#bundle" onclick="toggleMobileMenu();smoothScroll(event,'bundle')">Bundle</a>
+    <a href="#faq" onclick="toggleMobileMenu();smoothScroll(event,'faq')">FAQ</a>
+    <button class="nav-btn" onclick="toggleMobileMenu();smoothScroll(null,'bundle')">Get Bundle →</button>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <span class="badge badge-urgent reveal">🔥 Now Available in India — Instant Download</span>
+      <h1 class="reveal stagger-1">The Science-Backed Study System<br /><span class="highlight" id="typingText">Used by CBSE & JEE Rankers</span><span class="typing-cursor" id="typingCursor"></span></h1>
+      <p class="reveal stagger-2">Study <strong>less</strong>, remember <strong>more</strong>, score <strong>higher</strong>. 9 ebooks built on cognitive science — designed specifically for Indian students preparing for boards, JEE, NEET, and beyond.</p>
+      <div class="hero-actions reveal stagger-3">
+        <button class="btn btn-primary magnetic-btn" onclick="smoothScroll(null,'bundle')">🎯 Get the Bundle — ₹699</button>
+        <button class="btn btn-outline magnetic-btn" onclick="smoothScroll(null,'tripwire')">🚀 Start with ₹49 Planner</button>
+      </div>
+      <div class="hero-trust">
+        <span>✅ 7-Day Money-Back</span>
+        <span>📥 Instant Delivery</span>
+        <span>💬 WhatsApp Support</span>
+        <span>⭐ 4.7/5 from 312 students</span>
+      </div>
+      <div class="hero-stats reveal stagger-4">
+        <div class="stat"><div class="stat-num" data-target="312">0</div><div class="stat-label">Happy Students</div></div>
+        <div class="stat"><div class="stat-num" data-target="9">0</div><div class="stat-label">Science-Backed Methods</div></div>
+        <div class="stat"><div class="stat-num" data-target="9">0</div><div class="stat-label">Complete Ebooks</div></div>
+        <div class="stat"><div class="stat-num" data-target="34" data-suffix="%">0</div><div class="stat-label">Avg Score Improvement</div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="container">
+    <section class="creator-section reveal">
+      <div class="creator-wrap">
+        <div class="creator-photo reveal-left">
+          <div class="avatar">🧑‍🏫</div>
+          <div class="name">Aamir Qureshi</div>
+          <div class="title">Founder, LearnAnything</div>
+        </div>
+        <div class="creator-text reveal-right">
+          <p><strong>I spent 3 years tutoring JEE students in Delhi</strong> before writing these guides. I watched brilliant kids burn out because they were studying wrong — re-reading, highlighting, cramming the night before. That is not a character flaw. It is a strategy problem.</p>
+          <p>Every ebook here is built on research from <strong>Cambridge, Stanford, and IIT-Bombay</strong> cognitive science labs — repackaged into something fun, practical, and actually usable for Indian students.</p>
+          <div class="promise">🛡️ My Promise: Use any technique for 7 days. Study less, remember more. Or I will refund every rupee.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="container" id="tripwire">
+    <section class="tripwire-section reveal">
+      <span class="badge badge-popular">⚡ MOST POPULAR FIRST STEP</span>
+      <h2>Not Ready for the Full Bundle?</h2>
+      <p class="tripwire-sub">Start with the <strong>Ultimate Study Planner PDF</strong> — the same system my JEE students used to plan their days. Less than the price of a chai. No risk. Huge upside.</p>
+
+      <div class="countdown-wrap reveal-scale">
+        <span class="countdown-label">⏰ Offer Ends In:</span>
+        <div class="countdown" id="countdown">
+          <div class="time-box"><span class="num" id="cd-hours">47</span><span class="label">Hours</span></div>
+          <span class="sep">:</span>
+          <div class="time-box"><span class="num" id="cd-minutes">59</span><span class="label">Mins</span></div>
+          <span class="sep">:</span>
+          <div class="time-box"><span class="num" id="cd-seconds">59</span><span class="label">Secs</span></div>
+        </div>
+      </div>
+
+      <div class="tripwire-card reveal stagger-2">
+        <div class="tripwire-header">
+          <div class="tripwire-icon">📋</div>
+          <div class="tripwire-title">
+            <h3>Ultimate Study Planner PDF</h3>
+            <span class="tripwire-tag">🎯 Tripwire Offer — ₹49 Only (48 Hours)</span>
+          </div>
+        </div>
+        <ul>
+          <li><strong>Daily Study Schedule Template</strong> — built for Indian school timings (6 AM – 10 PM)</li>
+          <li><strong>Spaced Repetition Tracker</strong> — 1-3-7-14-30 day review calendar</li>
+          <li><strong>Pomodoro Session Log</strong> — track focus blocks and breaks</li>
+          <li><strong>Weekly Scorecard</strong> — measure what actually moved the needle</li>
+          <li><strong>Exam Countdown Planner</strong> — reverse-engineer your prep from D-Day</li>
+          <li><strong>Active Recall Checklist</strong> — never forget what you studied</li>
+          <li><strong>Distraction Log</strong> — identify and kill your biggest time-wasters</li>
+          <li><strong>Bonus:</strong> 5-minute daily reflection journal page</li>
+        </ul>
+
+        <div class="planner-preview">
+          <div class="planner-preview-label">📸 Peek Inside the Planner</div>
+          <div class="planner-gallery">
+            <div class="planner-thumb" onclick="openLightbox('https://placehold.co/400x550/f3f0ff/7c3aed?text=Daily+Schedule')">
+              <img src="https://placehold.co/400x550/f3f0ff/7c3aed?text=Daily+Schedule" alt="Daily Schedule Page" />
+              <div class="thumb-overlay">🔍 Click to enlarge</div>
+            </div>
+            <div class="planner-thumb" onclick="openLightbox('https://placehold.co/400x550/fef3c7/d97706?text=Review+Tracker')">
+              <img src="https://placehold.co/400x550/fef3c7/d97706?text=Review+Tracker" alt="Review Tracker Page" />
+              <div class="thumb-overlay">🔍 Click to enlarge</div>
+            </div>
+            <div class="planner-thumb" onclick="openLightbox('https://placehold.co/400x550/e8f5e9/2e7d32?text=Weekly+Scorecard')">
+              <img src="https://placehold.co/400x550/e8f5e9/2e7d32?text=Weekly+Scorecard" alt="Weekly Scorecard Page" />
+              <div class="thumb-overlay">🔍 Click to enlarge</div>
+            </div>
+          </div>
+          <p class="planner-preview-note">👆 Click any image to see full size. Replace these with your actual planner screenshots.</p>
+        </div>
+
+        <div class="tripwire-price-row">
+          <div>
+            <div class="tripwire-price">₹49 <del>₹199</del></div>
+            <span class="original">One-time payment · Instant PDF download · Then ₹199 forever</span>
+          </div>
+          <button class="btn btn-red magnetic-btn" onclick="openModal('Ultimate Study Planner PDF', 49)">Get It for ₹49 →</button>
+        </div>
+      </div>
+      <div class="tripwire-social reveal stagger-3">
+        <strong>847 students</strong> bought the planner first, then upgraded to the bundle within 48 hours.<br>
+        <span style="color:var(--text-muted);font-size:.85rem;">Average upgrade value: ₹699 · Upgrade rate: 64%</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="container">
+    <section class="section-center" id="methods">
+      <div class="section-label reveal">What You will Learn</div>
+      <h2 class="section-title reveal stagger-1">9 Study Methods That Actually Work</h2>
+      <p class="section-sub reveal stagger-2">Every ebook is built on cognitive science — no fluff, just proven systems you can start using today.</p>
+      <div class="methods-grid">
+        <div class="method-card reveal stagger-1"><div class="icon">🔄</div><h4>Spaced Repetition</h4><p>Review at 1-3-7-14-30 days</p><span class="outcome">→ 90% long-term retention</span></div>
+        <div class="method-card reveal stagger-2"><div class="icon">🧠</div><h4>Active Recall</h4><p>Close the book. Force retrieval.</p><span class="outcome">→ 50% better test scores</span></div>
+        <div class="method-card reveal stagger-3"><div class="icon">👶</div><h4>Feynman Technique</h4><p>Explain like teaching a child.</p><span class="outcome">→ Master any concept fast</span></div>
+        <div class="method-card reveal stagger-4"><div class="icon">🔀</div><h4>Interleaving</h4><p>Mix subjects, do not block.</p><span class="outcome">→ 43% higher on tests</span></div>
+        <div class="method-card reveal stagger-5"><div class="icon">🎨</div><h4>Dual Coding</h4><p>Words + pictures together.</p><span class="outcome">→ Double the memory</span></div>
+        <div class="method-card reveal stagger-1"><div class="icon">🏰</div><h4>Memory Palace</h4><p>Use your house as storage.</p><span class="outcome">→ Memorize 100 digits</span></div>
+        <div class="method-card reveal stagger-2"><div class="icon">⏱️</div><h4>Pomodoro</h4><p>25 min work + 5 min break.</p><span class="outcome">→ Unstoppable focus</span></div>
+        <div class="method-card reveal stagger-3"><div class="icon">❓</div><h4>Pre-Testing</h4><p>Fail first, then it sticks.</p><span class="outcome">→ 33% better recall</span></div>
+        <div class="method-card reveal stagger-4"><div class="icon">🎯</div><h4>80/20 Rule</h4><p>Focus on high-impact 20%.</p><span class="outcome">→ 80% of results</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="container" id="bundle">
+    <section class="section-center">
+      <div class="section-label reveal">Best Value</div>
+      <h2 class="section-title reveal stagger-1">The Complete Learning Bundle</h2>
+      <div class="bundle-card reveal stagger-2">
+        <span class="badge badge-urgent">🔥 70% OFF — Limited Time</span>
+        <h3>📚 All 9 Ebooks + Bonus Study Planner</h3>
+        <p style="color:var(--text-light);margin:12px 0 8px;position:relative;z-index:1;font-size:1.05rem;">Study Smarter + SQL + Python + Force Your Brain + Learn Anything + Maths Hacks + Web Dev + Memory Handbook + English Grammar</p>
+        <div class="bundle-save">🔥 Save ₹1,692 — Was ₹2,391, now ₹699</div>
+        <div class="bundle-price">₹699 <span>/ lifetime access</span></div>
+        <div class="per-unit">That is just <strong>₹78 per ebook</strong> — less than a chai + samosa</div>
+        <div class="bundle-trust">
+          <span>✅ 7-Day Refund</span>
+          <span>📥 Instant Download</span>
+          <span>🔄 Free Updates</span>
+          <span>💬 WhatsApp Support</span>
+        </div>
+        <button class="btn btn-gold magnetic-btn" onclick="openModal('The Complete Learning Bundle', 699);fireConfetti();" style="font-size:1.15rem;padding:18px 48px;">🛒 Buy All 9 for ₹699</button>
+        <p style="color:var(--text-muted);font-size:.85rem;margin-top:16px;position:relative;z-index:1;">Trusted by 312+ students across Delhi, Mumbai, Bangalore, Hyderabad & more</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="container" id="books">
+    <section class="section-center">
+      <div class="section-label reveal">Our Ebooks</div>
+      <h2 class="section-title reveal stagger-1">Or Pick Individual Books</h2>
+      <p class="section-sub reveal stagger-2">Each ebook is a complete course — interactive exercises, real stories, games, and a proven system you can use starting today.</p>
+      <div class="books-grid">
+
+        <div class="book-card reveal stagger-1">
+          <div class="best-tag">Best Seller</div>
+          <div class="emoji-icon">📖</div>
+          <h3>Study Smarter — Complete Guide</h3>
+          <div class="tags"><span>All ages</span><span>General study</span><span>Games included</span></div>
+          <p class="desc">The foundational guide. Master spaced repetition, active recall, Feynman Technique, Pomodoro, and Memory Palaces — with real case studies and interactive games. <strong>Perfect if you only buy one book.</strong></p>
+          <span class="preview-link" onclick="openPreview('study-smarter')">📖 Read Chapter 1 Free →</span>
+          <div class="price-row">
+            <div>
+              <div class="price">₹249 <del>₹499</del></div>
+              <div class="trust-line">✅ 7-Day Money-Back · Instant Download</div>
+              <span class="format-tag">📄 PDF + Markdown</span>
+            </div>
+            <button class="buy-btn magnetic-btn" onclick="openModal('Study Smarter — Complete Guide', 249)">Buy Now</button>
+          </div>
+        </div>
+
+        <div class="book-card reveal stagger-2">
+          <div class="emoji-icon">🗄️</div>
+          <h3>SQL Foundations — Course</h3>
+          <div class="tags"><span>Teens+</span><span>Programming</span><span>Mac setup</span></div>
+          <p class="desc">Go from "What is SQL?" to building your own databases in 2 weeks. 18 lessons with pre-tests, active recall prompts, and a project for your resume. Includes macOS setup guide.</p>
+          <span class="preview-link" onclick="openPreview('sql-foundations')">📖 Read Chapter 1 Free →</span>
+          <div class="price-row">
+            <div>
+              <div class="price">₹299 <del>₹599</del></div>
+              <div class="trust-line">✅ 7-Day Money-Back · Instant Download</div>
+              <span class="format-tag">📄 PDF + Markdown</span>
+            </div>
+            <button class="buy-btn magnetic-btn" onclick="openModal('SQL Foundations — Course', 299)">Buy Now</button>
+          </div>
+        </div>
+
+        <div class="book-card reveal stagger-3">
+          <div class="emoji-icon">🐍</div>
+          <h3>Python Foundations — Course</h3>
+          <div class="tags"><span>Teens+</span><span>Programming</span><span>Project-based</span></div>
+          <p class="desc">Python from zero to confident. Same proven learning structure — active recall, spaced repetition, interleaving, Memory Palaces, and arcade challenge modes. Build 3 real projects you can show off.</p>
+          <span class="preview-link" onclick="openPreview('python-foundations')">📖 Read Chapter 1 Free →</span>
+          <div class="price-row">
+            <div>
+              <div class="price">₹349 <del>₹699</del></div>
+              <div class="trust-line">✅ 7-Day Money-Back · Instant Download</div>
+              <span class="format-tag">📄 PDF + Markdown</span>
+            </div>
+            <button class="buy-btn magnetic-btn" onclick="openModal('Python Foundations — Course', 349)">Buy Now</button>
+          </div>
+        </div>
+
+        <div class="book-card reveal stagger-1">
+          <div class="emoji-icon">⚡</div>
+          <h3>Force Your Brain — Hard Things Guide</h3>
+          <div class="tags"><span>All ages</span><span>Motivation</span><span>Productivity</span></div>
+          <p class="desc">Why your brain avoids hard things and exactly how to override it. 5-Second Rule, Dopamine Management, Consistency Loop — real strategies that work even when you do not feel like studying.</p>
+          <span class="preview-link" onclick="openPreview('force-your-brain')">📖 Read Chapter 1 Free →</span>
+          <div class="price-row">
+            <div>
+              <div class="price">₹199 <del>₹399</del></div>
+              <div class="trust-line">✅ 7-Day Money-Back · Instant Download</div>
+              <span class="format-tag">📄 PDF + Markdown</span>
+            </div>
+            <button class="buy-btn magnetic-btn" onclick="openModal('Force Your Brain — Hard Things Guide', 199)">Buy Now</button>
+          </div>
+        </div>
+
+        <div class="book-card reveal stagger-2">
+          <div class="emoji-icon">🚀</div>
+          <h3>Learn Anything — Indian Kids' Edition</h3>
+          <div class="tags"><span>Ages 10+</span><span>Exams prep</span><span>Fun games</span></div>
+          <p class="desc">The complete learning system for Indian school students. 9 methods, kid-friendly explanations, real stories of Indian rankers, games, Bingo, Memory Palace walks, and a step-by-step daily system.</p>
+          <span class="preview-link" onclick="openPreview('learn-anything-kids')">📖 Read Chapter 1 Free →</span>
+          <div class="price-row">
+            <div>
+              <div class="price">₹199 <del>₹399</del></div>
+              <div class="trust-line">✅ 7-Day Money-Back · Instant Download</div>
+              <span class="format-tag">📄 PDF + Markdown</span>
+            </div>
+            <button class="buy-btn magnetic-btn" onclick="openModal('Learn Anything — Indian Kids Edition', 199)">Buy Now</button>
+          </div>
+        </div>
+
+        <div class="book-card reveal stagger-3">
+          <div class="emoji-icon">📐</div>
+          <h3>Maths Hacks — JEE & Boards Edition</h3>
+          <div class="tags"><span>JEE prep</span><span>Class 11-12</span><span>Problem solving</span></div>
+          <p class="desc">Shortcut techniques, formula memory systems, and problem-solving frameworks for Algebra, Calculus, Trigonometry, and Coordinate Geometry. 100+ practice problems with spaced review schedules built in.</p>
+          <span class="preview-link" onclick="openPreview('maths-hacks')">📖 Read Chapter 1 Free →</span>
+          <div class="price-row">
+            <div>
+              <div class="price">₹299 <del>₹599</del></div>
+              <div class="trust-line">✅ 7-Day Money-Back · Instant Download</div>
+              <span class="format-tag">📄 PDF + Markdown</span>
+            </div>
+            <button class="buy-btn magnetic-btn" onclick="openModal('Maths Hacks — JEE and Boards Edition', 299)">Buy Now</button>
+          </div>
+        </div>
+
+        <div class="book-card reveal stagger-1">
+          <div class="emoji-icon">🌐</div>
+          <h3>Web Dev for Beginners — HTML, CSS, JS</h3>
+          <div class="tags"><span>Teens+</span><span>Coding</span><span>Build projects</span></div>
+          <p class="desc">Build your first website from scratch. 12 hands-on lessons covering HTML, CSS, JavaScript with active recall challenges, spaced review, and 3 real projects you can put on your resume.</p>
+          <span class="preview-link" onclick="openPreview('web-dev')">📖 Read Chapter 1 Free →</span>
+          <div class="price-row">
+            <div>
+              <div class="price">₹349 <del>₹699</del></div>
+              <div class="trust-line">✅ 7-Day Money-Back · Instant Download</div>
+              <span class="format-tag">📄 PDF + Markdown</span>
+            </div>
+            <button class="buy-btn magnetic-btn" onclick="openModal('Web Dev for Beginners — HTML CSS JS', 349)">Buy Now</button>
+          </div>
+        </div>
+
+        <div class="book-card reveal stagger-2">
+          <div class="emoji-icon">🧩</div>
+          <h3>Memory Techniques Handbook — Never Forget</h3>
+          <div class="tags"><span>All ages</span><span>Mnemonics</span><span>Palace method</span></div>
+          <p class="desc">Master the Memory Palace, peg systems, chunking, and mnemonic devices. Memorize 100 digits, 50 history dates, or an entire periodic table in one afternoon. Techniques used by memory champions.</p>
+          <span class="preview-link" onclick="openPreview('memory-handbook')">📖 Read Chapter 1 Free →</span>
+          <div class="price-row">
+            <div>
+              <div class="price">₹199 <del>₹399</del></div>
+              <div class="trust-line">✅ 7-Day Money-Back · Instant Download</div>
+              <span class="format-tag">📄 PDF + Markdown</span>
+            </div>
+            <button class="buy-btn magnetic-btn" onclick="openModal('Memory Techniques Handbook — Never Forget', 199)">Buy Now</button>
+          </div>
+        </div>
+
+        <div class="book-card reveal stagger-3">
+          <div class="emoji-icon">✏️</div>
+          <h3>English Grammar for Indian Students</h3>
+          <div class="tags"><span>Class 6-12</span><span>Grammar</span><span>Writing skills</span></div>
+          <p class="desc">Tenses, prepositions, articles, active-passive voice, direct-indirect speech. Designed specifically for Indian students who struggle with English. 60+ exercises with spaced repetition flashcards.</p>
+          <span class="preview-link" onclick="openPreview('english-grammar')">📖 Read Chapter 1 Free →</span>
+          <div class="price-row">
+            <div>
+              <div class="price">₹249 <del>₹499</del></div>
+              <div class="trust-line">✅ 7-Day Money-Back · Instant Download</div>
+              <span class="format-tag">📄 PDF + Markdown</span>
+            </div>
+            <button class="buy-btn magnetic-btn" onclick="openModal('English Grammar for Indian Students', 249)">Buy Now</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <div class="container">
+    <section class="section-center">
+      <div class="section-label reveal">Real Results</div>
+      <h2 class="section-title reveal stagger-1">What Students Are Saying</h2>
+      <div class="testimonials">
+        <div class="testimonial reveal stagger-1">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Went from 62% to 91% in Biology (CBSE Class 9, DPS Delhi) in 43 days. I did not study more hours — I just used the review schedule from Study Smarter. It is like magic."</blockquote>
+          <div class="author-wrap">
+            <div class="author-avatar">R</div>
+            <div>
+              <div class="author">Rohan Sharma <span>Class 9, DPS Delhi</span></div>
+              <span class="result-tag">📈 +29% in Biology</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial reveal stagger-2">
+          <div class="stars">★★★★★</div>
+          <blockquote>"I used to hate studying. Now I actually look forward to revision because the games make it fun. The Memory Palace is my favourite — I memorized the entire periodic table in one evening."</blockquote>
+          <div class="author-wrap">
+            <div class="author-avatar">A</div>
+            <div>
+              <div class="author">Anika Patel <span>Class 8, Mumbai</span></div>
+              <span class="result-tag">🧠 Memorized Periodic Table</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial reveal stagger-3">
+          <div class="stars">★★★★☆</div>
+          <blockquote>"The SQL course was perfect. I went from knowing nothing to building my own databases in 2 weeks. The spaced repetition kept me from forgetting syntax. Already added the project to my resume."</blockquote>
+          <div class="author-wrap">
+            <div class="author-avatar">A</div>
+            <div>
+              <div class="author">Arjun Reddy <span>Class 11, Bangalore</span></div>
+              <span class="result-tag">💼 Built First Database</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="container">
+    <section class="section-center" id="faq">
+      <div class="section-label reveal">Got Questions?</div>
+      <h2 class="section-title reveal stagger-1">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item reveal stagger-1">
+          <div class="faq-q" onclick="toggleFaq(this)">How will I receive the ebooks?<span class="arrow">▾</span></div>
+          <div class="faq-a">After payment, you will get an instant download link via email and WhatsApp. All ebooks are available in both PDF and Markdown formats — readable on any phone, tablet, or laptop. You can also print them at home.</div>
+        </div>
+        <div class="faq-item reveal stagger-2">
+          <div class="faq-q" onclick="toggleFaq(this)">Are these ebooks suitable for Indian exams?<span class="arrow">▾</span></div>
+          <div class="faq-a">Absolutely. The study methods are designed for board exams (CBSE, ICSE, state boards), JEE, NEET, and competitive entrance exams. Real examples and case studies use Indian contexts and syllabi.</div>
+        </div>
+        <div class="faq-item reveal stagger-3">
+          <div class="faq-q" onclick="toggleFaq(this)">What age group are these for?<span class="arrow">▾</span></div>
+          <div class="faq-a">The "Learn Anything" edition is for ages 10+. The programming courses (SQL, Python, Web Dev) are great for teens 13+. The study guide works for all ages — many parents and college students use it too!</div>
+        </div>
+        <div class="faq-item reveal stagger-1">
+          <div class="faq-q" onclick="toggleFaq(this)">Do I need an app or software to use these?<span class="arrow">▾</span></div>
+          <div class="faq-a">No. Everything is explained so you can use pen and paper. But if you want digital tools, we recommend the free Anki app — we show you exactly how to set it up for spaced repetition.</div>
+        </div>
+        <div class="faq-item reveal stagger-2">
+          <div class="faq-q" onclick="toggleFaq(this)">Can I get a refund?<span class="arrow">▾</span></div>
+          <div class="faq-a">Yes! If you try the methods for 7 days and do not see improvement, email us or WhatsApp us and we will issue a full refund within 24 hours. No questions asked. We are that confident.</div>
+        </div>
+        <div class="faq-item reveal stagger-3">
+          <div class="faq-q" onclick="toggleFaq(this)">Is there a physical paperback version?<span class="arrow">▾</span></div>
+          <div class="faq-a">Not yet — we are digital-first so we can keep prices low and update content regularly. You can easily print the ebook at home or at your local print shop (most charge ₹2-3 per page).</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="container">
+    <section>
+      <div class="email-cta reveal">
+        <h2>📩 Get a Free Chapter</h2>
+        <p>Enter your email and we will send you the first chapter of "Learn Anything" for free. No spam, unsubscribe anytime.</p>
+        <form class="email-form" name="free-chapter" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleEmailSubmit(event)">
+          <input type="hidden" name="form-name" value="free-chapter" />
+          <p style="display:none">
+            <label>Do not fill this out: <input name="bot-field" /></label>
+          </p>
+          <input type="email" name="email" placeholder="your@email.com" required />
+          <button type="submit">Send Free Chapter →</button>
+        </form>
+        <p style="font-size:.85rem;opacity:.75;margin-top:20px;position:relative;z-index:1;">Join 2,400+ students who get weekly study tips. No spam.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="container">
+    <footer>
+      <p>© 2026 LearnAnything. Built with ❤️ for Indian students.</p>
+      <p style="margin-top:8px;">Questions? WhatsApp: <a href="https://wa.me/917869379709">+91-7869379709</a> · Email: <a href="mailto:aamirqureshiofficial@gmail.com">aamirqureshiofficial@gmail.com</a></p>
+    </footer>
+  </div>
+
+  <div class="sticky-bottom mobile-only">
+    <div class="price-info"><strong>₹699</strong> <span style="text-decoration:line-through;color:var(--text-muted);">₹2,391</span> · Bundle</div>
+    <button class="btn btn-primary" onclick="openModal('The Complete Learning Bundle', 699);fireConfetti();">Buy Now →</button>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="modal-overlay" id="payModal">
+    <div class="modal">
+      <h3 id="modalTitle">📖 Purchase</h3>
+      <div class="modal-price" id="modalPrice">₹249</div>
+      <p id="modalDesc">Choose your payment method below. After payment, click "I have Paid" to send your screenshot.</p>
+
+      <!-- Coupon Code Section -->
+      <div class="coupon-section" id="couponSection">
+        <div class="coupon-status" id="couponStatus"></div>
+        <div class="coupon-input-wrap">
+          <input type="text" id="couponInput" placeholder="Enter coupon code" maxlength="20" autocomplete="off" />
+          <button type="button" id="couponBtn" onclick="applyCoupon()">Apply</button>
+        </div>
+        <div class="coupon-message" id="couponMessage"></div>
+      </div>
+
+      <!-- Custom Message -->
+      <div class="custom-message-section" id="customMessageSection">
+        <label for="customMessage">💬 Add a personal message (optional):</label>
+        <textarea id="customMessage" rows="2" placeholder="Hi Aamir, I just found your page through Instagram and I'm excited to try these study techniques!" maxlength="200"></textarea>
+        <div class="char-count" id="charCount">0 / 200</div>
+      </div>
+
+      <div class="upi-buttons" id="upiButtons">
+        <a class="upi-btn upi-gpay" id="upiGPay" href="#" target="_blank"><span>💳</span> Pay with GPay</a>
+        <a class="upi-btn upi-phonepe" id="upiPhonePe" href="#" target="_blank"><span>💳</span> Pay with PhonePe</a>
+        <a class="upi-btn upi-paytm" id="upiPaytm" href="#" target="_blank"><span>💳</span> Pay with Paytm</a>
+        <a class="upi-btn upi-generic" id="upiGeneric" href="#" target="_blank"><span>🏦</span> Open in Any UPI App</a>
+      </div>
+      <div id="qrSection" style="display:none;">
+        <p class="qr-label">Scan with GPay / PhonePe / Paytm</p>
+        <div class="qr-area"><img id="qrImage" alt="UPI QR Code" /></div>
+      </div>
+      <div class="upi-display"><span>🏦</span><span id="upiDisplay">aamir@paytm</span><button onclick="copyUPI()">Copy</button></div>
+      <p style="font-size:.95rem;color:var(--text-light);margin-bottom:16px;">After payment, click the button below to send your screenshot on WhatsApp. We will verify and send your ebook within <strong>2 minutes</strong>.</p>
+      <button class="paid-btn" onclick="sendWhatsApp()">✅ I have Paid — Send Screenshot on WhatsApp</button>
+      <div class="upsell-banner" id="tripwireUpsell" style="display:none;">
+        💡 <strong>Pro tip:</strong> 64% of students who bought the planner upgraded to the <a onclick="closeModal();setTimeout(function(){openModal('The Complete Learning Bundle',699);fireConfetti();},300)">Complete Bundle (₹699)</a> within 48 hours.
+      </div>
+      <div class="contact-badges">
+        <a href="https://wa.me/917869379709" target="_blank">💬 WhatsApp</a>
+        <a href="mailto:aamirqureshiofficial@gmail.com">📧 Email</a>
+      </div>
+      <button class="close-modal" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- Preview Modal -->
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal preview-modal">
+      <div class="preview-watermark">PREVIEW</div>
+      <div class="preview-header">
+        <h3 id="previewTitle">📖 Chapter 1 Preview</h3>
+        <button class="close-modal" onclick="closePreview()" style="margin:0;">✕</button>
+      </div>
+      <div class="preview-content" id="previewContent"></div>
+      <div class="preview-cta">
+        <p>Want the full book? Get instant access now.</p>
+        <button class="btn btn-primary" id="previewBuyBtn" onclick="closePreview();setTimeout(function(){openModalFromPreview()},300)">Buy Full Book →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+  <script>
+    // ── CONFIG ──
+    var CONFIG = {
+      upiId: 'aamir@paytm',
+      phone: '917869379709',
+      email: 'aamirqureshiofficial@gmail.com'
+    };
+
+    // ── FIREBASE COUPON CONFIG ──
+    // STEP 1: Go to https://console.firebase.google.com
+    // STEP 2: Create a new project (no Google Analytics needed)
+    // STEP 3: Click the </> icon to add a Web App, copy the config below
+    // STEP 4: Go to Build → Realtime Database → Create Database → Start in test mode
+    // STEP 5: Copy your database URL and paste it below
+
+    var FIREBASE_CONFIG = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    var COUPON_CONFIG = {
+      code: 'FREE',                    // The coupon code
+      maxUses: 50,                     // Max number of times it can be used (set to 0 for unlimited)
+      expiryDate: '2026-07-15T23:59:59' // Expiry date in ISO format. Set to '' for no expiry.
+    };
+    var currentProduct = '', currentPrice = 0, previewBook = '', previewPrice = 0;
+
+    // ── SCROLL PROGRESS ──
+    window.addEventListener('scroll', function() {
+      var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      var scrolled = (winScroll / height) * 100;
+      document.getElementById('scrollProgress').style.width = scrolled + '%';
+
+      // Nav background on scroll
+      var nav = document.getElementById('mainNav');
+      if (winScroll > 100) {
+        nav.style.background = 'rgba(250,249,246,0.9)';
+        nav.style.backdropFilter = 'blur(20px)';
+        nav.style.boxShadow = '0 1px 20px rgba(0,0,0,0.05)';
+        nav.style.borderRadius = '0 0 16px 16px';
+        nav.style.padding = '16px 24px';
+        nav.style.margin = '40px auto 0';
+        nav.style.maxWidth = '1200px';
+      } else {
+        nav.style.background = 'transparent';
+        nav.style.backdropFilter = 'none';
+        nav.style.boxShadow = 'none';
+        nav.style.borderRadius = '0';
+        nav.style.padding = '20px 0';
+        nav.style.margin = '44px auto 0';
+        nav.style.maxWidth = 'none';
+      }
+    });
+
+    // ── SMOOTH SCROLL ──
+    function smoothScroll(e, id) {
+      if (e) e.preventDefault();
+      var el = document.getElementById(id);
+      if (el) {
+        var offset = 80;
+        var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({top: top, behavior: 'smooth'});
+      }
+    }
+
+    // ── MOBILE MENU ──
+    function toggleMobileMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+      document.getElementById('navOverlay').classList.toggle('open');
+      document.getElementById('mobileMenuBtn').classList.toggle('active');
+    }
+
+    // ── CUSTOM CURSOR ──
+    (function() {
+      if (window.matchMedia('(pointer: coarse)').matches) return;
+      var cursor = document.getElementById('cursor');
+      var cursorDot = document.getElementById('cursorDot');
+      var mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0, dotX = 0, dotY = 0;
+
+      document.addEventListener('mousemove', function(e) {
+        mouseX = e.clientX; mouseY = e.clientY;
+      });
+
+      function animate() {
+        cursorX += (mouseX - cursorX) * 0.15;
+        cursorY += (mouseY - cursorY) * 0.15;
+        dotX += (mouseX - dotX) * 0.5;
+        dotY += (mouseY - dotY) * 0.5;
+        cursor.style.left = cursorX + 'px'; cursor.style.top = cursorY + 'px';
+        cursorDot.style.left = dotX + 'px'; cursorDot.style.top = dotY + 'px';
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      var hoverables = document.querySelectorAll('a, button, .planner-thumb, .method-card, .book-card, .testimonial, .faq-q');
+      hoverables.forEach(function(el) {
+        el.addEventListener('mouseenter', function() { cursor.classList.add('hover'); });
+        el.addEventListener('mouseleave', function() { cursor.classList.remove('hover'); });
+      });
+    })();
+
+    // ── MAGNETIC BUTTONS ──
+    (function() {
+      if (window.matchMedia('(pointer: coarse)').matches) return;
+      var buttons = document.querySelectorAll('.magnetic-btn');
+      buttons.forEach(function(btn) {
+        btn.addEventListener('mousemove', function(e) {
+          var rect = btn.getBoundingClientRect();
+          var x = e.clientX - rect.left - rect.width / 2;
+          var y = e.clientY - rect.top - rect.height / 2;
+          btn.style.transform = 'translate(' + (x * 0.3) + 'px, ' + (y * 0.3) + 'px)';
+        });
+        btn.addEventListener('mouseleave', function() {
+          btn.style.transform = '';
+        });
+      });
+    })();
+
+    // ── PARTICLE BACKGROUND ──
+    (function() {
+      var canvas = document.getElementById('particleCanvas');
+      var ctx = canvas.getContext('2d');
+      var particles = [];
+      var particleCount = 25;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (var i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          size: Math.random() * 2 + 1,
+          opacity: Math.random() * 0.3 + 0.1
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(124, 58, 237, ' + p.opacity + ')';
+          ctx.fill();
+        }
+        // Draw connections
+        for (var i = 0; i < particles.length; i++) {
+          for (var j = i + 1; j < particles.length; j++) {
+            var dx = particles[i].x - particles[j].x;
+            var dy = particles[i].y - particles[j].y;
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 150) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = 'rgba(124, 58, 237, ' + (0.05 * (1 - dist / 150)) + ')';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // ── SCROLL REVEAL ──
+    (function() {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            // Trigger counter animation if it's a stat
+            var statNum = entry.target.querySelector('.stat-num');
+            if (statNum && !statNum.classList.contains('counted')) {
+              statNum.classList.add('counted');
+              animateCounter(statNum);
+            }
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(function(el) {
+        observer.observe(el);
+      });
+
+      // Also observe stat containers
+      document.querySelectorAll('.stat').forEach(function(el) {
+        observer.observe(el);
+      });
+    })();
+
+    // ── COUNTER ANIMATION ──
+    function animateCounter(el) {
+      var target = parseInt(el.getAttribute('data-target'));
+      var suffix = el.getAttribute('data-suffix') || '+';
+      var duration = 2000;
+      var start = 0;
+      var startTime = null;
+
+      function step(timestamp) {
+        if (!startTime) startTime = timestamp;
+        var progress = Math.min((timestamp - startTime) / duration, 1);
+        var easeOut = 1 - Math.pow(1 - progress, 3);
+        var current = Math.floor(easeOut * target);
+        el.textContent = current + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // ── TYPING EFFECT ──
+    (function() {
+      var text = "Used by CBSE & JEE Rankers";
+      var el = document.getElementById('typingText');
+      var cursor = document.getElementById('typingCursor');
+      var i = 0;
+      el.textContent = '';
+      cursor.style.display = 'inline-block';
+
+      function type() {
+        if (i < text.length) {
+          el.textContent += text.charAt(i);
+          i++;
+          setTimeout(type, 80);
+        } else {
+          setTimeout(function() {
+            cursor.style.display = 'none';
+          }, 2000);
+        }
+      }
+      setTimeout(type, 800);
+    })();
+
+    // ── FAQ TOGGLE ──
+    function toggleFaq(el) {
+      var isOpen = el.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-q').forEach(function(q) { q.classList.remove('open'); });
+      document.querySelectorAll('.faq-a').forEach(function(a) { a.classList.remove('open'); });
+      // Open clicked if it was closed
+      if (!isOpen) {
+        el.classList.add('open');
+        el.nextElementSibling.classList.add('open');
+      }
+    }
+
+    // ── COUNTDOWN TIMER ──
+    (function() {
+      var deadline = new Date();
+      var stored = localStorage.getItem('tripwireDeadline');
+      if (stored) {
+        var d = new Date(stored);
+        if (d > new Date()) deadline = d;
+        else {
+          deadline.setHours(deadline.getHours() + 48);
+          localStorage.setItem('tripwireDeadline', deadline.toISOString());
+        }
+      } else {
+        deadline.setHours(deadline.getHours() + 48);
+        localStorage.setItem('tripwireDeadline', deadline.toISOString());
+      }
+
+      function updateCountdown() {
+        var now = new Date().getTime();
+        var distance = deadline.getTime() - now;
+        if (distance < 0) {
+          document.getElementById('cd-hours').textContent = '00';
+          document.getElementById('cd-minutes').textContent = '00';
+          document.getElementById('cd-seconds').textContent = '00';
+          return;
+        }
+        var h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var s = Math.floor((distance % (1000 * 60)) / 1000);
+        document.getElementById('cd-hours').textContent = h < 10 ? '0' + h : h;
+        document.getElementById('cd-minutes').textContent = m < 10 ? '0' + m : m;
+        document.getElementById('cd-seconds').textContent = s < 10 ? '0' + s : s;
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+
+    // ── PAYMENT MODAL ──
+    function isMobile() {
+      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    }
+
+    function openModal(product, price) {
+      currentProduct = product; currentPrice = price;
+      couponApplied = false; originalPrice = 0;
+
+      // Reset coupon UI
+      var couponInput = document.getElementById('couponInput');
+      var couponBtn = document.getElementById('couponBtn');
+      var couponMsg = document.getElementById('couponMessage');
+      if (couponInput) { couponInput.value = ''; couponInput.disabled = false; couponInput.className = ''; }
+      if (couponBtn) { couponBtn.disabled = false; couponBtn.textContent = 'Apply'; }
+      if (couponMsg) { couponMsg.textContent = ''; couponMsg.className = 'coupon-message'; }
+
+      // Reset payment sections
+      document.getElementById('upiButtons').classList.remove('hidden-section');
+      document.getElementById('qrSection').classList.remove('hidden-section');
+      var upiDisplay = document.getElementById('upiDisplay');
+      if (upiDisplay && upiDisplay.parentElement) upiDisplay.parentElement.classList.remove('hidden-section');
+
+      // Update coupon status display
+      setTimeout(updateCouponStatus, 100);
+
+      // Reset custom message
+      var customMsgInput = document.getElementById('customMessage');
+      var charCount = document.getElementById('charCount');
+      if (customMsgInput) { customMsgInput.value = ''; }
+      if (charCount) { charCount.textContent = '0 / 200'; charCount.style.color = 'var(--text-muted)'; }
+
+      // Reset paid button if it was replaced
+      var freeClaimBtn = document.getElementById('freeClaimBtn');
+      if (freeClaimBtn) {
+        freeClaimBtn.outerHTML = '<button class="paid-btn" onclick="sendWhatsApp()">✅ I have Paid — Send Screenshot on WhatsApp</button>';
+      }
+
+      document.getElementById('modalTitle').textContent = '📖 ' + product;
+      document.getElementById('modalPrice').textContent = '₹' + price;
+      document.getElementById('modalDesc').textContent = 'Complete your payment of ₹' + price + ' for "' + product + '".';
+      document.getElementById('upiDisplay').textContent = CONFIG.upiId;
+      document.getElementById('tripwireUpsell').style.display = (product === 'Ultimate Study Planner PDF') ? 'block' : 'none';
+
+      var upiLinkTxn = 'upi://pay?pa=' + encodeURIComponent(CONFIG.upiId) + '&pn=' + encodeURIComponent('LearnAnything') + '&am=' + price + '&cu=INR&tn=' + encodeURIComponent(product);
+      document.getElementById('upiGPay').href = upiLinkTxn;
+      document.getElementById('upiPhonePe').href = upiLinkTxn;
+      document.getElementById('upiPaytm').href = upiLinkTxn;
+      document.getElementById('upiGeneric').href = upiLinkTxn;
+
+      if (isMobile()) {
+        document.getElementById('upiButtons').style.display = 'flex';
+        document.getElementById('qrSection').style.display = 'none';
+      } else {
+        document.getElementById('upiButtons').style.display = 'none';
+        document.getElementById('qrSection').style.display = 'block';
+        document.getElementById('qrImage').src = 'https://chart.googleapis.com/chart?chs=250x250&cht=qr&chl=' + encodeURIComponent(upiLinkTxn) + '&choe=UTF-8';
+      }
+      document.getElementById('payModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('payModal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('payModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    function copyUPI() {
+      navigator.clipboard.writeText(CONFIG.upiId).then(function() {
+        showToast('UPI ID copied to clipboard!', 'success');
+      }).catch(function() {
+        prompt('Copy this UPI ID:', CONFIG.upiId);
+      });
+    }
+
+    var couponApplied = false;
+    var originalPrice = 0;
+
+    // ── FIREBASE INITIALIZATION ──
+    var firebaseApp = null;
+    var firebaseDb = null;
+    var firebaseReady = false;
+    var firebaseCouponUses = 0;
+
+    function initFirebase() {
+      try {
+        // Check if config has been updated from placeholders
+        if (FIREBASE_CONFIG.apiKey === 'YOUR_API_KEY') {
+          console.warn('Firebase not configured yet. Using localStorage fallback.');
+          return false;
+        }
+        firebaseApp = firebase.initializeApp(FIREBASE_CONFIG);
+        firebaseDb = firebase.database();
+        firebaseReady = true;
+        console.log('Firebase connected successfully');
+
+        // Listen for real-time coupon usage updates
+        var couponRef = firebaseDb.ref('coupons/' + COUPON_CONFIG.code);
+        couponRef.on('value', function(snapshot) {
+          var data = snapshot.val() || { uses: 0 };
+          firebaseCouponUses = data.uses || 0;
+          updateCouponStatus();
+        });
+
+        return true;
+      } catch (e) {
+        console.error('Firebase init error:', e);
+        firebaseReady = false;
+        return false;
+      }
+    }
+
+    // Initialize Firebase when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      initFirebase();
+    });
+
+    // ── COUPON VALIDATION (Firebase-backed) ──
+    function getCouponUses() {
+      if (firebaseReady) {
+        return firebaseCouponUses;
+      }
+      // Fallback to localStorage if Firebase not configured
+      var uses = localStorage.getItem('couponUses_' + COUPON_CONFIG.code);
+      return uses ? parseInt(uses) : 0;
+    }
+
+    function incrementCouponUses() {
+      if (firebaseReady && firebaseDb) {
+        var couponRef = firebaseDb.ref('coupons/' + COUPON_CONFIG.code);
+        couponRef.transaction(function(currentData) {
+          if (currentData === null) {
+            return { uses: 1, lastUsed: new Date().toISOString() };
+          }
+          return {
+            uses: (currentData.uses || 0) + 1,
+            lastUsed: new Date().toISOString()
+          };
+        });
+        return firebaseCouponUses + 1;
+      }
+      // Fallback to localStorage
+      var uses = getCouponUses() + 1;
+      localStorage.setItem('couponUses_' + COUPON_CONFIG.code, uses);
+      return uses;
+    }
+
+    function isCouponValid() {
+      // Check expiry date first (local check, no server needed)
+      if (COUPON_CONFIG.expiryDate) {
+        var now = new Date();
+        var expiry = new Date(COUPON_CONFIG.expiryDate);
+        if (now > expiry) {
+          return { valid: false, reason: 'expired', message: 'This coupon has expired.' };
+        }
+      }
+
+      // Check max uses (0 = unlimited)
+      if (COUPON_CONFIG.maxUses > 0) {
+        var uses = getCouponUses();
+        if (uses >= COUPON_CONFIG.maxUses) {
+          return { valid: false, reason: 'limit', message: 'This coupon has reached its usage limit (' + COUPON_CONFIG.maxUses + ' uses).' };
+        }
+      }
+
+      return { valid: true };
+    }
+
+    function getTimeRemaining() {
+      if (!COUPON_CONFIG.expiryDate) return null;
+      var now = new Date();
+      var expiry = new Date(COUPON_CONFIG.expiryDate);
+      var diff = expiry - now;
+      if (diff <= 0) return null;
+
+      var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+      if (days > 0) return days + ' day' + (days > 1 ? 's' : '');
+      if (hours > 0) return hours + ' hour' + (hours > 1 ? 's' : '');
+      return minutes + ' min' + (minutes > 1 ? 's' : '');
+    }
+
+    function updateCouponStatus() {
+      var statusEl = document.getElementById('couponStatus');
+      if (!statusEl) return;
+
+      var check = isCouponValid();
+      var uses = getCouponUses();
+      var remaining = COUPON_CONFIG.maxUses > 0 ? Math.max(0, COUPON_CONFIG.maxUses - uses) : '∞';
+      var timeLeft = getTimeRemaining();
+
+      if (!check.valid) {
+        statusEl.className = 'coupon-status danger';
+        statusEl.innerHTML = '⛔ ' + check.message;
+        // Disable input if invalid
+        var input = document.getElementById('couponInput');
+        var btn = document.getElementById('couponBtn');
+        if (input) { input.disabled = true; input.placeholder = 'Coupon unavailable'; }
+        if (btn) { btn.disabled = true; btn.textContent = 'Unavailable'; }
+        return;
+      }
+
+      var statusHtml = '';
+      if (COUPON_CONFIG.maxUses > 0) {
+        statusHtml += '<span>🎟️ ' + remaining + ' left</span>';
+      }
+      if (timeLeft) {
+        statusHtml += (statusHtml ? '<span>·</span>' : '') + '<span>⏰ Expires in <span class="countdown-small">' + timeLeft + '</span></span>';
+      }
+      if (!statusHtml) {
+        statusHtml = '<span>🎟️ Coupon is active</span>';
+      }
+
+      statusEl.className = 'coupon-status ' + (remaining <= 5 ? 'warning' : 'info');
+      statusEl.innerHTML = statusHtml;
+    }
+
+    function applyCoupon() {
+      var input = document.getElementById('couponInput');
+      var btn = document.getElementById('couponBtn');
+      var msg = document.getElementById('couponMessage');
+      var code = input.value.trim().toUpperCase();
+
+      if (!code) {
+        msg.textContent = 'Please enter a coupon code';
+        msg.className = 'coupon-message error';
+        input.className = 'error';
+        return;
+      }
+
+      // Check if coupon code matches
+      if (code !== COUPON_CONFIG.code) {
+        msg.textContent = '❌ Invalid coupon code. Try ' + COUPON_CONFIG.code + ' for 100% off!';
+        msg.className = 'coupon-message error';
+        input.className = 'error';
+        setTimeout(function() { input.className = ''; }, 2000);
+        return;
+      }
+
+      // Validate coupon (expiry + usage limit)
+      var check = isCouponValid();
+      if (!check.valid) {
+        msg.innerHTML = '⛔ <strong>' + check.message + '</strong>';
+        msg.className = 'coupon-message error';
+        input.className = 'error';
+        input.disabled = true;
+        btn.disabled = true;
+        btn.textContent = 'Unavailable';
+        showToast(check.message, 'error');
+        return;
+      }
+
+      // Apply coupon
+      couponApplied = true;
+      originalPrice = currentPrice;
+      currentPrice = 0;
+
+      // Increment usage count (Firebase or localStorage)
+      var newUses = incrementCouponUses();
+
+      input.value = COUPON_CONFIG.code;
+      input.className = 'applied';
+      input.disabled = true;
+      btn.disabled = true;
+      btn.textContent = 'Applied';
+
+      var remaining = COUPON_CONFIG.maxUses > 0 ? Math.max(0, COUPON_CONFIG.maxUses - newUses) : 'unlimited';
+      msg.innerHTML = '✅ Coupon applied! You can claim this for <strong>FREE</strong>' + 
+        (COUPON_CONFIG.maxUses > 0 ? '<br><span style="font-size:.8rem;color:var(--text-muted)">(' + remaining + ' uses remaining globally)</span>' : '');
+      msg.className = 'coupon-message success';
+
+      // Update price display
+      var priceEl = document.getElementById('modalPrice');
+      priceEl.innerHTML = '<span class="price-strike">₹' + originalPrice + '</span> FREE <span class="free-badge">100% OFF</span>';
+
+      // Hide payment sections
+      document.getElementById('upiButtons').classList.add('hidden-section');
+      document.getElementById('qrSection').classList.add('hidden-section');
+      document.getElementById('upiDisplay').parentElement.classList.add('hidden-section');
+
+      // Update description
+      document.getElementById('modalDesc').textContent = 'Your coupon code ' + COUPON_CONFIG.code + ' has been applied. Click below to claim your ebook for free via WhatsApp.';
+
+      // Replace paid button with free claim button
+      var paidBtn = document.querySelector('.paid-btn');
+      if (paidBtn) {
+        paidBtn.outerHTML = '<button class="free-claim-btn" id="freeClaimBtn" onclick="sendWhatsApp()">🎁 Claim for FREE — Send Request on WhatsApp</button>';
+      }
+
+      showToast('Coupon ' + COUPON_CONFIG.code + ' applied! You can now claim this for free.', 'success');
+      fireConfetti();
+    }
+
+    // Allow Enter key to apply coupon
+    document.addEventListener('DOMContentLoaded', function() {
+      var couponInput = document.getElementById('couponInput');
+      if (couponInput) {
+        couponInput.addEventListener('keypress', function(e) {
+          if (e.key === 'Enter') { e.preventDefault(); applyCoupon(); }
+        });
+      }
+    });
+
+    function sendWhatsApp() {
+      var customMsg = document.getElementById('customMessage').value.trim();
+      var msg;
+
+      if (couponApplied) {
+        msg = 'Hi! I used the FREE coupon code to claim "' + currentProduct + '" on LearnAnything.';
+      } else {
+        msg = 'Hi! I just paid ₹' + currentPrice + ' for "' + currentProduct + '" on LearnAnything. Here is my payment screenshot.';
+      }
+
+      if (customMsg) {
+        msg += '\n\n💬 My message: ' + customMsg;
+      }
+
+      msg += '\n\nPlease send my ebook. Thank you!';
+
+      window.open('https://wa.me/' + CONFIG.phone + '?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    // Character count for custom message
+    document.addEventListener('DOMContentLoaded', function() {
+      var customMsgInput = document.getElementById('customMessage');
+      var charCount = document.getElementById('charCount');
+      if (customMsgInput && charCount) {
+        customMsgInput.addEventListener('input', function() {
+          charCount.textContent = customMsgInput.value.length + ' / 200';
+          if (customMsgInput.value.length >= 200) {
+            charCount.style.color = 'var(--danger)';
+          } else {
+            charCount.style.color = 'var(--text-muted)';
+          }
+        });
+      }
+    });
+
+    // ── TOAST ──
+    function showToast(message, type) {
+      var container = document.getElementById('toastContainer');
+      var toast = document.createElement('div');
+      toast.className = 'toast ' + (type || '');
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(function() { toast.classList.add('show'); }, 10);
+      setTimeout(function() {
+        toast.classList.remove('show');
+        setTimeout(function() { toast.remove(); }, 400);
+      }, 3000);
+    }
+
+    // ── CONFETTI ──
+    function fireConfetti() {
+      var canvas = document.getElementById('confettiCanvas');
+      var ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      var pieces = [];
+      var colors = ['#7c3aed', '#f59e0b', '#22c55e', '#ef4444', '#3b82f6', '#ec4899'];
+
+      for (var i = 0; i < 100; i++) {
+        pieces.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          vx: (Math.random() - 0.5) * 20,
+          vy: (Math.random() - 0.5) * 20 - 5,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 10,
+          gravity: 0.3,
+          opacity: 1
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        var active = false;
+        for (var i = 0; i < pieces.length; i++) {
+          var p = pieces[i];
+          if (p.opacity <= 0) continue;
+          active = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.rotation += p.rotationSpeed;
+          p.opacity -= 0.008;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation * Math.PI / 180);
+          ctx.globalAlpha = p.opacity;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          ctx.restore();
+        }
+        if (active) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // ── CHAPTER PREVIEW ──
+    var previewData = {
+      'study-smarter': {
+        title: 'Study Smarter — Chapter 1: Why You Forget Everything',
+        price: 249,
+        content: '<h4>Chapter 1: Why You Forget Everything You Study (And How to Fix It)</h4><p>Let me tell you about Rohan. He was a Class 9 student at DPS Delhi, studying 6 hours a day, highlighting every line in his NCERT Biology textbook. He scored 62% on his first term exam. Six weeks later, using the exact techniques in this book, he scored 91%.</p><p>Here is the shocking truth: <strong>Rohan did NOT study more hours.</strong> He studied differently.</p><div class="highlight-box">"The difference between a student who scores 60% and one who scores 90% is rarely intelligence. It is almost always strategy."</div><h4>The Forgetting Curve</h4><p>In 1885, Hermann Ebbinghaus discovered that we forget 50% of what we learn within 24 hours, and 70% within a week. But here is the kicker: <strong>each time you review at the right interval, your forgetting curve flattens.</strong></p><p>Review at Day 1, Day 3, Day 7, Day 14, Day 30 — and you will remember 90% forever. This is called Spaced Repetition, and it is the single most powerful learning technique ever discovered.</p><h4>The 3 Mistakes Every Indian Student Makes</h4><p><strong>Mistake #1: Re-reading</strong> — It feels productive, but your brain is on autopilot. Zero actual learning happens.</p><p><strong>Mistake #2: Highlighting</strong> — You are telling your brain "this is important" but not forcing it to retrieve anything.</p><p><strong>Mistake #3: Cramming</strong> — One night before the exam. You might pass, but you will forget everything by next month.</p><p>Sound familiar? Keep reading. The next chapter shows you exactly what to do instead.</p><p style="color:var(--text-muted);font-size:.85rem;text-align:center;margin-top:24px;">— End of Chapter 1 Preview —<br>Get the full book to unlock Chapters 2-12</p>'
+      },
+      'sql-foundations': {
+        title: 'SQL Foundations — Chapter 1: Your First Database',
+        price: 299,
+        content: '<h4>Chapter 1: Your First Database (No Coding Experience Needed)</h4><p>Welcome to SQL Foundations. By the end of this chapter, you will have created your first database and written your first query. No prior experience required.</p><p>SQL stands for <strong>Structured Query Language</strong>. It is the language that powers every app you use — Instagram, Zomato, Flipkart, even your school management system. If data is stored somewhere, SQL is probably behind it.</p><div class="highlight-box">"SQL is not just for software engineers. It is for anyone who wants to understand how the digital world actually works."</div><h4>What You Will Build Today</h4><p>By the end of this chapter, you will create a <strong>Student Marks Database</strong> — exactly like the one your school uses. You will:</p><p>• Create a table for student records<br>• Insert sample data<br>• Write your first SELECT query<br>• Filter results with WHERE<br>• Sort with ORDER BY</p><h4>Setting Up (Mac Users)</h4><p>Open Terminal and type: <code>brew install sqlite3</code>. That is it. You are ready to go. (Windows and Linux instructions in the full book.)</p><p>Let us write your first query...</p><p style="color:var(--text-muted);font-size:.85rem;text-align:center;margin-top:24px;">— End of Chapter 1 Preview —<br>Get the full course for 18 lessons + projects</p>'
+      },
+      'python-foundations': {
+        title: 'Python Foundations — Chapter 1: Hello, World!',
+        price: 349,
+        content: '<h4>Chapter 1: Hello, World! — Your First Python Program</h4><p>Python is the most beginner-friendly programming language in the world. It reads almost like English. In this chapter, you will write your first program, understand variables, and build a simple calculator.</p><div class="highlight-box">"Python is not just a programming language. It is a thinking tool. Once you learn it, you will see problems differently."</div><h4>Why Python?</h4><p>• Used by Google, Instagram, Netflix, and ISRO<br>• Simple syntax — no semicolons, no curly braces<br>• Massive community — any problem you face, someone has solved it<br>• Perfect for JEE/NEET students who want to explore tech</p><h4>Your First Program</h4><p>Type this in your editor:</p><p><code>print("Hello, I am learning Python!")</code></p><p>Run it. See the output. Congratulations — you are now a programmer.</p><p>In the next chapter, we will build a <strong>marks calculator</strong> that tells you exactly what you need to score to reach your target percentage.</p><p style="color:var(--text-muted);font-size:.85rem;text-align:center;margin-top:24px;">— End of Chapter 1 Preview —<br>Get the full course for 20 lessons + 3 projects</p>'
+      },
+      'force-your-brain': {
+        title: 'Force Your Brain — Chapter 1: Why Your Brain Hates Hard Things',
+        price: 199,
+        content: '<h4>Chapter 1: Why Your Brain Hates Hard Things</h4><p>Your brain is not lazy. It is efficient. It evolved to conserve energy. Studying for JEE? Your brain sees that as a threat to survival — burning calories without immediate reward.</p><p>This is why you reach for your phone instead of your textbook. This is why you "need a break" after 10 minutes of math. Your brain is doing exactly what evolution designed it to do.</p><div class="highlight-box">"The problem is not motivation. The problem is that your brain is optimized for a world that no longer exists."</div><h4>The Dopamine Trap</h4><p>Every time you scroll Instagram, your brain gets a dopamine hit — instant, predictable, effortless. Studying? Dopamine comes hours or days later, if at all. No wonder your brain chooses the phone.</p><p>In this book, you will learn the <strong>Dopamine Management Protocol</strong> — a 5-step system to rewire your brain to crave hard things.</p><h4>The 5-Second Rule</h4><p>When you feel the urge to procrastinate, count 5-4-3-2-1 and physically move toward your task. This interrupts the habit loop in your basal ganglia. It sounds stupid. It works.</p><p style="color:var(--text-muted);font-size:.85rem;text-align:center;margin-top:24px;">— End of Chapter 1 Preview —<br>Get the full book for the complete protocol</p>'
+      },
+      'learn-anything-kids': {
+        title: 'Learn Anything (Kids) — Chapter 1: The Superhero Brain',
+        price: 199,
+        content: '<h4>Chapter 1: Your Brain is a Superhero (You Just Need to Train It)</h4><p>Did you know your brain can store more information than all the computers in the world combined? It is true! But like a superhero who has not discovered their powers yet, most students never learn how to use their brain properly.</p><p>In this book, you are going to meet 9 superpowers. Each one is a study technique used by real toppers — not just in India, but all over the world.</p><div class="highlight-box">"Every topper was once a normal student. The only difference? They learned HOW to learn before they started learning WHAT to study."</div><h4>Meet the 9 Superpowers</h4><p>🔄 <strong>Spaced Repetition Man</strong> — Never forget anything<br>🧠 <strong>Active Recall Girl</strong> — Test yourself to remember<br>👶 <strong>Feynman Kid</strong> — Explain like you are teaching a friend<br>🔀 <strong>Interleaver</strong> — Mix subjects to get smarter<br>🎨 <strong>Dual Coder</strong> — Draw pictures to remember<br>🏰 <strong>Memory Palace Master</strong> — Use your house as a memory bank<br>⏱️ <strong>Pomodoro Ninja</strong> — Focus for 25 minutes, rest for 5<br>❓ <strong>Pre-Test Hero</strong> — Try before you learn<br>🎯 <strong>80/20 Wizard</strong> — Study the important stuff first</p><p>Let us start with Superpower #1...</p><p style="color:var(--text-muted);font-size:.85rem;text-align:center;margin-top:24px;">— End of Chapter 1 Preview —<br>Get the full book for all 9 superpowers + games</p>'
+      },
+      'maths-hacks': {
+        title: 'Maths Hacks — Chapter 1: The Formula Memory System',
+        price: 299,
+        content: '<h4>Chapter 1: Never Forget a Formula Again</h4><p>How many times have you sat in an exam, knowing you studied a formula, but your mind goes blank? This chapter fixes that permanently.</p><p>The problem is not your memory. The problem is HOW you memorized the formula. Most students read it 10 times and hope it sticks. That is like trying to fill a bucket with a hole in it.</p><div class="highlight-box">"Formulas are not meant to be memorized. They are meant to be UNDERSTOOD, VISUALIZED, and ANCHORED to something you already know."</div><h4>The 3-Step Formula Lock</h4><p><strong>Step 1: Understand the Story</strong> — Every formula has a story. The quadratic formula? It is the answer to "what are the roots of this parabola?" Understand the question, and the formula becomes obvious.</p><p><strong>Step 2: Visualize It</strong> — Draw the formula. Use colors. Make it weird. Your brain remembers weird.</p><p><strong>Step 3: Anchor to a Memory Palace</strong> — Store each formula in a room of your house. Walk through your house before the exam, and the formulas walk with you.</p><p style="color:var(--text-muted);font-size:.85rem;text-align:center;margin-top:24px;">— End of Chapter 1 Preview —<br>Get the full book for 100+ problems + shortcuts</p>'
+      },
+      'web-dev': {
+        title: 'Web Dev — Chapter 1: Build Your First Website',
+        price: 349,
+        content: '<h4>Chapter 1: Build Your First Website in 30 Minutes</h4><p>By the end of this chapter, you will have a live website that you can show your friends. No hosting needed. No complicated setup. Just you, a text editor, and 30 minutes.</p><div class="highlight-box">"Every website you have ever visited — Google, YouTube, Amazon — started with the exact same three technologies you are about to learn: HTML, CSS, and JavaScript."</div><h4>What You Will Build</h4><p>A <strong>Personal Portfolio Page</strong> with:</p><p>• Your name and photo<br>• A section about you<br>• Your skills (with progress bars!)<br>• Contact links</p><h4>HTML: The Skeleton</h4><p>HTML is like the bones of a website. It tells the browser what goes where. Here is your first line:</p><p><code>&lt;h1&gt;Hello, I am [Your Name]&lt;/h1&gt;</code></p><p>Type that in a file called <code>index.html</code>, open it in Chrome, and watch the magic happen.</p><p style="color:var(--text-muted);font-size:.85rem;text-align:center;margin-top:24px;">— End of Chapter 1 Preview —<br>Get the full course for 12 lessons + 3 projects</p>'
+      },
+      'memory-handbook': {
+        title: 'Memory Handbook — Chapter 1: The Memory Palace',
+        price: 199,
+        content: '<h4>Chapter 1: The Memory Palace — Ancient Technique, Modern Results</h4><p>2,500 years ago, a Greek poet named Simonides survived a building collapse because he remembered exactly where everyone was sitting. That moment birthed the Memory Palace — the most powerful memory technique ever invented.</p><p>Today, memory champions use this exact technique to memorize 500 digits in 5 minutes. You will use it to memorize formulas, history dates, and the periodic table.</p><div class="highlight-box">"Your spatial memory is millions of years older than your language memory. The Memory Palace hacks this ancient system."</div><h4>How It Works</h4><p>1. Pick a place you know well — your house, your school, your route to tuition.<br>2. Turn what you want to remember into vivid, weird, emotional images.<br>3. Place those images along your route.<br>4. Walk the route in your mind. The images pop up. The information is yours.</p><p>Let us memorize the first 10 elements of the periodic table in the next 10 minutes...</p><p style="color:var(--text-muted);font-size:.85rem;text-align:center;margin-top:24px;">— End of Chapter 1 Preview —<br>Get the full book for peg systems, chunking & more</p>'
+      },
+      'english-grammar': {
+        title: 'English Grammar — Chapter 1: Tenses Made Simple',
+        price: 249,
+        content: '<h4>Chapter 1: Tenses Made Simple (Finally)</h4><p>Indian students struggle with English tenses because our textbooks teach them backwards. They give you rules first, examples second. Your brain does not work that way.</p><p>In this chapter, you will learn tenses the way native speakers learn them — through <strong>patterns, stories, and real usage</strong>.</p><div class="highlight-box">"There are only 3 times in English: Past, Present, Future. And only 4 aspects: Simple, Continuous, Perfect, Perfect Continuous. That is 12 tenses total. Not 24. Not 36. Twelve."</div><h4>The Time-Aspect Grid</h4><p>Instead of memorizing 24 rules, you will learn ONE grid:</p><p><strong>Past Simple:</strong> I studied. (Finished action)<br><strong>Past Continuous:</strong> I was studying. (Ongoing action)<br><strong>Past Perfect:</strong> I had studied. (Completed before another past action)<br><strong>Past Perfect Continuous:</strong> I had been studying. (Ongoing until a point)</p><p>Same pattern repeats for Present and Future. Once you see the grid, tenses become obvious.</p><p style="color:var(--text-muted);font-size:.85rem;text-align:center;margin-top:24px;">— End of Chapter 1 Preview —<br>Get the full book for prepositions, voice, speech & 60+ exercises</p>'
+      }
+    };
+
+    function openPreview(bookKey) {
+      var data = previewData[bookKey];
+      if (!data) return;
+      previewBook = bookKey; previewPrice = data.price;
+      document.getElementById('previewTitle').textContent = '📖 ' + data.title;
+      document.getElementById('previewContent').innerHTML = data.content;
+      document.getElementById('previewModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePreview() {
+      document.getElementById('previewModal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    function openModalFromPreview() {
+      var data = previewData[previewBook];
+      if (data) openModal(data.title.replace(' — Chapter 1: ', ' — '), data.price);
+    }
+
+    document.getElementById('previewModal').addEventListener('click', function(e) {
+      if (e.target === this) closePreview();
+    });
+
+    // ── LIGHTBOX ──
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    // ── EMAIL FORM ──
+    async function handleEmailSubmit(e) {
+      e.preventDefault();
+      var form = e.target;
+      var button = form.querySelector('button[type="submit"]');
+      var originalText = button.textContent;
+
+      button.disabled = true;
+      button.textContent = 'Sending...';
+
+      try {
+        var response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString()
+        });
+
+        if (!response.ok) throw new Error('Submission failed');
+
+        form.reset();
+        showToast('Thank you. Your free chapter request was received.', 'success');
+      } catch (error) {
+        showToast('The form could not be sent. Please try again or use WhatsApp below.', 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    }
+
+    // ── 3D TILT ON BOOK CARDS ──
+    (function() {
+      if (window.matchMedia('(pointer: coarse)').matches) return;
+      var cards = document.querySelectorAll('.book-card');
+      cards.forEach(function(card) {
+        card.addEventListener('mousemove', function(e) {
+          var rect = card.getBoundingClientRect();
+          var x = e.clientX - rect.left;
+          var y = e.clientY - rect.top;
+          var centerX = rect.width / 2;
+          var centerY = rect.height / 2;
+          var rotateX = (y - centerY) / 20;
+          var rotateY = (centerX - x) / 20;
+          card.style.transform = 'perspective(1000px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateY(-8px)';
+        });
+        card.addEventListener('mouseleave', function() {
+          card.style.transform = '';
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
